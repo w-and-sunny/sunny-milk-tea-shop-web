@@ -330,7 +330,7 @@
 </div>
 <div class="pc-hint"><b>电脑小提示</b><br>空格 = 做一杯奶茶<br>B / Esc = 老板键，再按恢复<br>紧凑模式可把小店缩到角落<br>存档只存在这个浏览器，与手机不互通</div>
 <div id="bossOverlay" aria-hidden="true">
-  <div class="boss-top"><b>季度报表.xlsx</b><span>已保存</span><span style="margin-left:auto">共享</span></div>
+  <div class="boss-top"><b id="bossTitle">季度报表.xlsx</b><span>已保存</span><span id="bossShare" style="margin-left:auto;padding:6px 2px">共享</span></div>
   <div class="boss-tools"><span>文件</span><span>开始</span><span>插入</span><span>公式</span><span>数据</span><span>审阅</span><span>视图</span></div>
   <div class="boss-sheet">
     <h2>2026 年第四季度经营报表</h2>
@@ -1597,6 +1597,9 @@ if(s.clicks===0&&(s.teaGuests||0)===0)setTimeout(()=>toast('先接待第一位�
   }
   window.__toggleBoss=()=>setBoss(!bossOn);
   $('bossBtn').onclick=()=>setBoss(true);
+  // 手机无键盘：点报表页右上角「共享」或左上角标题返回游戏（外观不变，不显眼）
+  $('bossShare').onclick=()=>setBoss(false);
+  $('bossTitle').onclick=()=>setBoss(false);
   const compactBtn=$('compactBtn');
   function applyCompact(on){
     document.body.classList.toggle('compact',on);
