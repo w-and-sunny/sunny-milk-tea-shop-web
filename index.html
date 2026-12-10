@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff3d6">
+<title>茶水间</title>
+<meta name="description" content="休息一下，喝杯茶。">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f7dfae;color:#5d402a}
+  button{font:inherit}
+  .phone{max-width:480px;margin:0 auto;min-height:100dvh;background:linear-gradient(#fff8e2,#ffe9bd);position:relative;overflow:hidden;padding-bottom:92px;box-shadow:0 0 40px #9a6a2d33}
+  .awning{height:46px;background:repeating-linear-gradient(90deg,#f4846a 0 54px,#fffaf0 54px 108px);border-radius:0 0 28px 28px;box-shadow:0 4px 14px #e8b98a55;transition:.4s}
+  .awning.lv2{background:repeating-linear-gradient(90deg,#7ebeb0 0 54px,#fffaf0 54px 108px)}
+  .awning.lv3{background:repeating-linear-gradient(90deg,#8f7bd8 0 54px,#fff3ff 54px 108px)}
+  .awning.lv4{background:repeating-linear-gradient(90deg,#e6a817 0 54px,#fff8dc 54px 108px)}
+  .sign{margin:-18px 58px 12px;background:#fffef8;border:3px solid #eebe82;border-radius:24px;text-align:center;padding:8px 8px;position:relative;z-index:2}
+  .sign h1{margin:0;font-size:25px;letter-spacing:.5px}
+  .sign p{margin:3px 0 0;color:#a6744e;font-size:13px}
+  .bar{margin:0 16px;background:#5d402a;color:#fff4d6;border-radius:22px;padding:9px 14px;display:grid;grid-template-columns:1.25fr 1fr .65fr;gap:6px;align-items:center;font-weight:800;box-shadow:0 6px 16px #8a5a2b33;text-align:center}
+  .bar small{display:block;color:#d9b98d;font-size:11px;font-weight:600}
+  .bar .coin{color:#ffd678}
+  .scene{margin:12px 16px 0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:linear-gradient(#fffdf4,#fff3d2);border:3px solid #f1cd9c;border-radius:28px;height:330px;position:relative;overflow:hidden}
+  .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 18%,#ffe6a866 0 34px,transparent 36px),radial-gradient(circle at 84% 24%,#ffd7df66 0 42px,transparent 44px)}
+  .lamp{position:absolute;top:0;width:2px;height:48px;background:#be9164;z-index:1}
+  .lamp:after{content:"";position:absolute;left:-16px;top:44px;width:34px;height:34px;border-radius:50%;background:#ffd678;border:3px solid #ebaa50;box-shadow:0 0 24px #ffd678}
+  .rank{position:absolute;left:14px;top:14px;z-index:6;background:#fff;border:2px solid #eebe82;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
+  .menu{position:absolute;left:14px;top:112px;background:#5d402add;color:#fff8e8;border-radius:16px;padding:9px 11px;font-size:12px;line-height:1.7;z-index:3}
+  .menu b{color:#ffe8be}.menu .now{color:#ffd678;font-weight:900}
+  .bubble{position:absolute;right:14px;top:70px;background:#fff;border:3px solid #eebe82;border-radius:18px;padding:8px 11px;font-weight:900;z-index:6;max-width:154px;text-align:center;box-shadow:0 5px 14px #b97a1e22}
+  .bubble small{display:block;color:#a6744e;font-weight:600;margin-top:2px;font-size:12px}
+  .sunny-wrap{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:196px;height:210px;z-index:2;animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+  .sunny{position:absolute;inset:18px 8px;background:#fff2cd;border-radius:50%;box-shadow:0 0 0 14px #ffedc2,0 0 0 26px #ffe7b8;transition:transform .12s}
+  .sunny.squash{transform:scale(1.07,.89)}
+  .sprout{position:absolute;left:50%;top:-8px;width:6px;height:34px;background:#69aa5f;border-radius:4px;transform:rotate(6deg);z-index:2}
+  .sprout:before,.sprout:after{content:"";position:absolute;top:-14px;width:42px;height:26px;background:#8bcd7c;border-radius:50%}
+  .sprout:before{right:2px;transform:rotate(-24deg)}.sprout:after{left:2px;transform:rotate(24deg);background:#74be6c}
+  .bow{position:absolute;right:24px;top:28px;width:48px;height:30px;display:none;z-index:3}
+  .bow:before,.bow:after{content:"";position:absolute;top:2px;width:26px;height:26px;background:#ff8fab;border-radius:60% 10% 60% 10%}
+  .bow:before{left:0;transform:rotate(-18deg)}.bow:after{right:0;transform:scaleX(-1) rotate(-18deg)}
+  .bow i{position:absolute;left:19px;top:9px;width:12px;height:12px;background:#e85d83;border-radius:50%}
+  .crown{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:42px;display:none;z-index:4;filter:drop-shadow(0 3px 3px #b97a1e55)}
+  .eye{position:absolute;top:82px;width:22px;height:28px;background:#2d231e;border-radius:50%}
+  .eye:after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;background:#fff;border-radius:50%}
+  .eye.l{left:58px}.eye.r{right:58px}
+  .cheek{position:absolute;top:108px;width:42px;height:26px;background:#ffaaa0aa;border-radius:50%}
+  .cheek.l{left:28px}.cheek.r{right:28px}
+  .mouth{position:absolute;left:50%;top:102px;width:42px;height:26px;border-bottom:6px solid #5d402a;border-radius:50%;transform:translateX(-50%)}
+  .apron{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#7ebeb0;color:#fff;font-weight:900;border-radius:14px 14px 22px 22px;padding:8px 28px;white-space:nowrap}
+  .partners{position:absolute;left:12px;right:12px;bottom:88px;z-index:4;display:flex;justify-content:center;gap:5px;pointer-events:none}
+  .partner{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:2px solid #fff;box-shadow:0 3px 8px #8a5a2b33;animation:partnerBob 1.8s ease-in-out infinite}
+  .partner:nth-child(2n){animation-delay:.35s}.partner:nth-child(3n){animation-delay:.7s}
+  @keyframes partnerBob{50%{transform:translateY(-4px)}}
+  .counter{position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(#dea069 0 28px,#be7c4e 28px);z-index:5;display:flex;justify-content:space-around;align-items:flex-end;padding:0 8px 8px}
+  .cup{text-align:center;color:#fff8e8;font-size:10px;font-weight:800;min-width:46px;flex:1}
+  .cup .glass{width:36px;height:48px;margin:0 auto 3px;background:linear-gradient(#fff9 0 18%,var(--c) 18%);clip-path:polygon(4% 0,96% 0,86% 100%,14% 100%);position:relative}
+  .cup .glass:after{content:"● ●\A ● ●";white-space:pre;position:absolute;left:0;right:0;bottom:2px;color:#503026;font-size:10px;line-height:1}
+  .cup.locked{opacity:.42;filter:grayscale(.7)}
+  .golden{position:absolute;right:18px;bottom:104px;z-index:10;border:3px solid #fff;background:linear-gradient(135deg,#ffd94d,#ff9f2e);color:#6b3d00;border-radius:999px;padding:9px 13px;font-weight:1000;box-shadow:0 8px 20px #d98a1e66;cursor:pointer;animation:goldenPulse .7s ease-in-out infinite alternate}
+  @keyframes goldenPulse{to{transform:scale(1.08) rotate(-2deg)}}
+  .scene-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:8;background:#5d402acc;color:#fff4d6;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:900;pointer-events:none;white-space:nowrap}
+  .float{position:absolute;z-index:12;background:#ffc947;color:#855200;font-weight:1000;border-radius:999px;padding:5px 12px;pointer-events:none;animation:rise 1s ease-out forwards;box-shadow:0 4px 10px #b97a1e44;white-space:nowrap}
+  .float.crit{background:#ff6b6b;color:#fff}.float.order{background:#7ebeb0;color:#fff}
+  @keyframes rise{to{transform:translateY(-92px) rotate(-4deg);opacity:0}}
+  .order{margin:12px 16px 0;background:#fffef8;border:3px solid #eebe82;border-radius:22px;padding:11px 13px;display:flex;align-items:center;gap:11px}
+  .avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:#ffe6ec;border:3px solid #fff;box-shadow:0 3px 10px #8a5a2b22}
+  .order-main{flex:1;min-width:0}.order-main b{display:block}.order-main small{color:#966945}
+  .progress{height:10px;background:#f3dfba;border-radius:999px;overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#7ebeb0,#ffc947);border-radius:999px;transition:width .25s}
+  .reward{text-align:right;font-weight:1000;color:#b45f43}.reward small{display:block;color:#966945;font-weight:700}
+  .combo{margin:10px 22px 0;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900;color:#966945}
+  .combo .progress{flex:1;margin:0}.combo.fever{color:#e85d3f}
+  .tap{display:block;width:calc(100% - 64px);margin:13px auto 4px;border:4px solid #fff;background:linear-gradient(135deg,#f4846a,#ef6b52);color:#fff;border-radius:999px;padding:15px;font-size:25px;font-weight:1000;box-shadow:0 8px 20px #d96a4d55;cursor:pointer;touch-action:manipulation;user-select:none}
+  .tap:active{transform:scale(.975)}.tap small{display:block;font-size:13px;font-weight:600;color:#ffe8dc;margin-top:3px}
+  .tap.fever{background:linear-gradient(135deg,#ff9f2e,#ff5d5d);animation:feverPulse .45s ease-in-out infinite alternate}
+  @keyframes feverPulse{to{transform:scale(1.025)}}
+  .event{margin:7px 16px 0;min-height:23px;text-align:center;color:#b45f43;font-weight:900}
+  .panel{margin:10px 16px 0}
+  .panel h2{font-size:18px;margin:4px 2px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 10px;line-height:1.35}
+  .panel h2 small{color:#966945;font-size:12px;line-height:1.45;text-align:right;flex:1 1 auto;min-width:0}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{background:#fffef8;border:3px solid #eebe82;border-radius:22px;padding:12px;text-align:left;position:relative}
+  .card .icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:1000;margin-bottom:7px}
+  .card h3{margin:0;font-size:16px;line-height:1.35;padding-right:62px}.card p{margin:6px 0 10px;color:#966945;font-size:12.5px;line-height:1.6;min-height:40px}
+  .card .lv{position:absolute;right:10px;top:10px;background:#fff0c9;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900}
+  .buy{border:0;background:#5d402a;color:#ffe8be;border-radius:999px;padding:8px 13px;font-weight:900;cursor:pointer}
+  .buy:disabled{opacity:.35;cursor:not-allowed}
+  .drinks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .drink{border:3px solid #eebe82;background:#fffef8;border-radius:18px;padding:10px 3px;font-weight:900;color:#5d402a;cursor:pointer;min-height:76px}
+  .drink.sel{background:#ffe1a8;border-color:#f4846a}.drink:disabled{opacity:.45}
+  .drink .dot{display:block;width:28px;height:34px;margin:0 auto 5px;background:var(--c);clip-path:polygon(4% 0,96% 0,86% 100%,14% 100%)}
+  .drink small{display:block;color:#966945;margin-top:3px;font-size:11px;line-height:1.35}
+  .task{display:flex;align-items:center;gap:11px;background:#fffef8;border:3px solid #eebe82;border-radius:20px;padding:11px;margin-bottom:9px}
+  .task .icon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:#ffe6a8;font-size:21px}
+  .task-main{flex:1}.task-main b{display:block}.task-main small{color:#966945}
+  .claim{border:0;background:#7ebeb0;color:#fff;border-radius:999px;padding:8px 12px;font-weight:1000;cursor:pointer}.claim:disabled{background:#d8c3a5;cursor:not-allowed}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat{background:#fffef8;border:3px solid #eebe82;border-radius:18px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:#966945}
+  .settings{margin-top:14px;text-align:center;color:#a6744e;font-size:13px;line-height:2}
+  .settings button{border:0;background:none;color:#b45f43;font-weight:900;cursor:pointer}
+  .nav{grid-template-columns:repeat(5,1fr)!important;position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));background:#fffef8ee;backdrop-filter:blur(10px);border:3px solid #eebe82;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:30;box-shadow:0 10px 28px #8a5a2b33}
+  .nav button{border:0;background:transparent;border-radius:19px;padding:7px 2px;color:#966945;font-weight:900;cursor:pointer;position:relative}
+  .nav button span{display:block;font-size:20px;line-height:1.1}.nav button.sel{background:#ffe1a8;color:#5d402a}
+  .badge{position:absolute;right:12px;top:3px;background:#ef5d5d;color:#fff;border-radius:999px;min-width:19px;height:19px;padding:0 5px;font-size:11px;display:grid;place-items:center}
+  .toast{pointer-events:none;position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 176px);border:2px solid #ffe1a8;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(-10px);background:#5d402a;color:#fff4d6;padding:12px 18px;border-radius:22px;font-weight:900;font-size:14px;line-height:1.5;transition:.3s;z-index:50;max-width:88vw;text-align:center;box-shadow:0 10px 24px #5d402a44}
+  .toast.show{opacity:1;visibility:visible;transform:translateX(-50%)}
+  .modal{position:fixed;inset:0;background:#5d402a88;display:none;place-items:center;z-index:60;padding:22px}
+  .modal.show{display:grid}.modal-card{background:#fff8e2;border:4px solid #eebe82;border-radius:30px;padding:26px 22px;text-align:center;max-width:390px;width:100%;box-shadow:0 20px 50px #0004}
+  .modal-card .big{font-size:54px}.modal-card h2{margin:8px 0}.modal-card p{color:#966945;line-height:1.65}
+  .modal-card button{border:0;background:#f4846a;color:#fff;border-radius:999px;padding:13px 28px;font-size:18px;font-weight:1000;cursor:pointer}
+  .weather{position:absolute;left:14px;top:52px;z-index:6;background:#ffffffdd;border:2px solid #eebe82;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
+  .toppings{margin:10px 16px 0;display:flex;align-items:center;gap:7px}
+  .toppings b{font-size:13px;color:#966945;white-space:nowrap}
+  .topping{flex:1;border:3px solid #eebe82;background:#fffef8;color:#5d402a;border-radius:999px;padding:7px 2px;font-weight:900;cursor:pointer}
+  .topping.sel{background:#ffe1a8;border-color:#f4846a}
+  .mini{display:block;margin:8px auto 0;border:3px solid #fff;background:linear-gradient(135deg,#7ebeb0,#5aa897);color:#fff;border-radius:999px;padding:10px 22px;font-weight:1000;cursor:pointer;box-shadow:0 6px 16px #5aa89755}
+  .mini:disabled{opacity:.45;cursor:not-allowed}
+  .branch{background:linear-gradient(135deg,#fff3c9,#ffe1ec);border:3px solid #e6a817;border-radius:22px;padding:14px;margin-top:14px;text-align:center}
+  .branch h3{margin:0 0 6px}.branch p{color:#966945;line-height:1.55;margin:6px 0 12px}
+  .rain-area{position:relative;height:380px;background:linear-gradient(#dff4ff,#fff3d2);border:3px solid #bfe2f2;border-radius:24px;overflow:hidden;margin:14px 0;touch-action:manipulation}
+  .pearl{position:absolute;top:-46px;width:42px;height:42px;border:3px solid #fff;border-radius:50%;background:radial-gradient(circle at 32% 28%,#9a6a55,#503026 62%);color:#fff;font-weight:1000;cursor:pointer;animation:fall linear forwards;box-shadow:0 5px 12px #50302644}
+  .pearl.gold{background:radial-gradient(circle at 32% 28%,#fff0a8,#f2a81d 65%);color:#6b3d00}
+  @keyframes fall{to{transform:translateY(470px) rotate(160deg)}}
+  .rain-score{display:flex;justify-content:space-around;font-weight:1000;color:#5d402a}
+  .mini-row{display:flex;gap:9px;justify-content:center;margin:8px 16px 0}
+  .mini-row .mini{margin:0;flex:1;padding-inline:8px}
+  .tea-card{text-align:left;padding:14px}
+  .tea-card .aroma{font-size:30px;line-height:1.15;margin-bottom:7px}
+  .tea-card .buy{display:block;width:100%;margin-top:8px;padding:9px 8px;line-height:1.35}
+  .branch h3{line-height:1.4}.branch p{line-height:1.65}
+  .brew-visual{font-size:76px;line-height:1.15;filter:drop-shadow(0 8px 12px #8a5a2b33)}
+  .brew-track{position:relative;height:34px;background:linear-gradient(90deg,#bfe8d8,#ffe6a8,#ffb199);border:3px solid #eebe82;border-radius:999px;overflow:hidden;margin:18px 0 8px}
+  .brew-zone{position:absolute;top:0;bottom:0;background:#7ebeb099;border-left:3px solid #fff;border-right:3px solid #fff}
+  .brew-needle{position:absolute;top:-2px;bottom:-2px;width:6px;background:#5d402a;border-radius:999px;box-shadow:0 0 0 2px #fff}
+  .brew-labels{display:flex;justify-content:space-between;color:#966945;font-size:12px;font-weight:800}
+  .guest{margin:12px 16px 0;background:linear-gradient(135deg,#fff8e2,#ffe9ef);border:3px solid #d9a05b;border-radius:24px;padding:13px;box-shadow:0 7px 18px #8a5a2b22}
+  .guest-head{display:flex;gap:11px;align-items:center}.guest-head b{display:block;font-size:17px}.guest-head small{color:#8a623f;line-height:1.45}
+  .guest .hearts{margin-left:auto;color:#e85d83;font-weight:1000;white-space:nowrap}
+  .guest-options{display:flex;gap:8px;margin-top:11px}
+  .guest-option{flex:1;border:3px solid #eebe82;background:#fffef8;color:#5d402a;border-radius:999px;padding:9px 3px;font-weight:1000;cursor:pointer}
+  .guest-option.sel{background:#ffe1a8;border-color:#c98a4b;box-shadow:0 4px 12px #c98a4b33}
+  .guest-option.locked{opacity:.45;cursor:not-allowed}
+  .order-switch{border:0;border-radius:999px;padding:8px 12px;background:linear-gradient(135deg,#ffb35c,#ff7b6b);color:#fff;font-weight:1000;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px #ff7b6b44}
+  .order-switch:disabled{background:#d8c3a5;box-shadow:none;cursor:default}
+  .guest-serve{width:100%;margin-top:10px;border:0;background:linear-gradient(135deg,#c98a4b,#a96a32);color:#fff;border-radius:999px;padding:12px;font-size:17px;font-weight:1000;cursor:pointer;box-shadow:0 6px 16px #a96a3255}
+  .guest-serve:disabled{opacity:.55;cursor:not-allowed}
+  .guide{margin:12px 16px 0;background:#5d402a;color:#fff4d6;border:3px solid #eebe82;border-radius:22px;padding:12px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 7px 18px #8a5a2b33}
+  .guide .icon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#ffc947;display:grid;place-items:center;font-size:23px}
+  .guide b{display:block}.guide small{color:#ffe1a8;line-height:1.45}.guide .reward{margin-left:auto;text-align:right;color:#ffc947}
+
+  /* ===== 待机动画 + 摆件上墙 + 金币粒子（下一版） ===== */
+  .sunny{animation:breathe 2.6s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.018,1.028)}}
+  .sunny.squash{animation:squashAnim .18s ease-out}
+  @keyframes squashAnim{40%{transform:scale(1.08,.88)}}
+  .sunny.crit-flash{animation:critFlash .5s ease-out}
+  @keyframes critFlash{0%{filter:brightness(1.35) saturate(1.4);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
+  .sunny-wrap.shake{animation:shakeAnim .36s ease-in-out}
+  @keyframes shakeAnim{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-50%) translateY(-7px) rotate(-3deg)}55%{transform:translateX(-50%) translateY(2px) rotate(2.5deg)}80%{transform:translateX(-50%) translateY(-3px) rotate(-1deg)}}
+  .eye{transform-origin:center;animation:blink 4.4s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  .sprout{transform-origin:bottom center;animation:sproutSway 2.6s ease-in-out infinite}
+  @keyframes sproutSway{0%,100%{transform:rotate(2deg)}50%{transform:rotate(10deg)}}
+  .steam{position:absolute;bottom:98px;z-index:6;display:flex;gap:7px;pointer-events:none}
+  .steam.s1{left:19%}.steam.s2{right:19%}
+  .steam i{display:block;width:8px;height:26px;border-radius:999px;background:linear-gradient(rgba(180,140,95,0),rgba(160,115,70,.8),rgba(180,140,95,0));opacity:0;animation:steamRise 2.4s ease-in-out -0.4s infinite}
+  .steam i:nth-child(2){animation-delay:-.8s;height:30px}
+  .steam i:nth-child(3){animation-delay:-1.6s}
+  @keyframes steamRise{0%{transform:translateY(8px) translateX(0) scaleY(.7);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px) translateX(5px) scaleY(1.15);opacity:0}}
+  .decor-wall{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .decor-fg{position:absolute;inset:0;z-index:6;pointer-events:none}
+  .decor-piece{position:absolute;animation:decorPop .45s ease-out;background:#fff8e6d9;border:2px solid #eebe82;border-radius:14px;padding:3px;box-shadow:0 4px 10px #8a5a2b2e}
+  .decor-piece svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px #8a5a2b30)}
+  @keyframes decorPop{0%{transform:translateY(8px) scale(.85)}100%{transform:none}}
+  .decor-piece.d0{left:8px;bottom:84px;width:52px;height:52px;z-index:3}
+  .decor-piece.d1{left:64px;bottom:84px;width:48px;height:48px;z-index:3}
+  .decor-piece.d2{right:64px;bottom:84px;width:52px;height:52px;z-index:3}
+  .decor-piece.d3{right:6px;bottom:84px;width:58px;height:58px;z-index:3}
+  .decor-piece.d4{right:10px;top:132px;width:44px;height:66px;z-index:1}
+  .decor-piece.d5{left:118px;top:6px;width:64px;height:48px;z-index:1}
+  .decor-piece.d6{right:118px;bottom:84px;width:52px;height:52px;z-index:3}
+  .decor-piece.d7{left:116px;bottom:82px;width:64px;height:54px;z-index:2}
+  .decor-piece.d8{right:0;bottom:90px;width:70px;height:82px;z-index:2}
+  .decor-piece.d9{left:0;bottom:90px;width:60px;height:82px;z-index:2}
+  .decor-piece.d10{right:6px;bottom:4px;width:58px;height:58px;z-index:7}
+  .decor-piece.d11{left:50%;margin-left:-46px;top:0;width:92px;height:64px;z-index:6}
+  .coin-particle{position:absolute;z-index:13;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b63d 65%,#d98a1e);border:2px solid #fff3c9;box-shadow:0 2px 6px #b97a1e55;pointer-events:none;display:grid;place-items:center;color:#8a5a00;font-size:9px;font-weight:1000}
+  @media(prefers-reduced-motion:reduce){.sunny,.sunny-wrap,.eye,.sprout,.steam i,.partner{animation:none!important}}
+  @media(max-width:380px){.sign{margin-inline:34px}.menu{display:none}.bubble{top:58px}.cards{grid-template-columns:1fr 1fr}.drinks{grid-template-columns:repeat(2,1fr)}}
+@font-face{font-family:"Liu Jian Mao Cao";src:url(data:font/woff2;base64,d09GMgABAAAAAAc0AA0AAAAADMwAAAblAAEAxAAAAAAAAAAAAAAAAAAAAAAAAAAAHAoGYABMEQgKkGiMfAE2AiQDDgsMAAQgBYQIByAMBxvwCaOipJBVAP7ywCZDXUH7i1AQJoqBEGKI9YwE22ze1hqprW8y8tO/MrEebL+SK3v4gGs2l+Lh//f7tc+972Ge8CyaiNo8m7QEJYhGadBp0kbSNPU46/8x7n3fxMBGsLVdX1bJa85VxP+WZK3Nd9P8z4Ub+Dq+wIK38PdCfM8pzocx6EAHW2xxwSGHKQY8hRzKWJTXuWhUqFCxRemmNL0MKrZQA1IGVh7UqdYrveCk3jg0AD6RLzwJL+mVXnKdjWUo0xid2f+6lK9HK+AnP/EI9pdS6aX5ztLFVtMKSIgicJh0lYBqTiC6rTBhLwsxmZ70uang4ov8Jy6VpIPUDszH0djk9ENCpVCNK2fmsp3wXG+7bMqTlcgf0wDoPojzfv1+LpWkMt0BJeI02uQ36tRI0kpb0+SO97KpMrhfvP4hq88Tt9OCIJhTGqOl1CmNJM3laVbRwEqESZYJwJmuUCQ/SbXB+OJ559qGNOk4/oj0lJiDZpJGz0/wm3KCaFLGCqtaggU0gaUmsvq8lURqz7FujeSPsmal7kp2LAwVQ3xL8dYmJZnw6q64zzWTAA5NL+DleIP8FTTbeo9lGxvu2Gu1S9pezm2u4fQl4Eusn1a1BdyIYUMj4zeDPmgqSnQiPnXaDFeUrsY+7wP2siTxQEltVd3doQozhhXga4q2d4itxcbe/WTpeDSb5Su7pxnRPUQzDZWgZhhmnUu6TC2Z9JtI2iVdMlhTVNXMSVB5fjuU5R7FunPVwXKcQUcN/fraGvH/aKunzLQHyYNp6qdEe7or77WJ1ypWftSSr1cUrqFiS1dxXk5o6b2RNbZmJdXtAC+CLgOHawmfmvp2waLYm1NQKE+VoKsNqcdhpThWw1SYxVHkW3vBIFmNO8rtLBPUTEKOhQM86LIgemCrmhCsnjIcHnuo6580kmimoMgxz7upFy0tiQ6xqyiloHCAaa9xjD2tp2BFDTWdwRBx8tQ/COcJpP9QLtFYPQXNwEeH1rcrujjM0zlbNfK8E85AQU0kNZJH3yG23Dh2eBgrB3iX/6st9XkRNE1FrDe0k8QoLezr4AXgjfFhmFDRCbgv906dXHBPJIlXtSwz61qkk/qnmO0CHHHGoMJhjnPi8fpk/eTin68jEmjssFqqSg01DsVkmwEcyR7SjvSSqS2/2iyRKPaO+49Nh4D5FsVEM8/W12LGUOHJMCxlxWZDmSUF17iK/bka2hkFzXf8xfA5FQk1nYiPWPnK79pRiJpLXu0Z8gMqBOcJ/wcFr7J/qwWJQEY8Nj5anvpbzdZlzSQisSRjM/bNrwnpyXrKttsafKnQdKAQHsohyoXXhMjAoLeW8tW8szeSfyqEEGpiHQAkg6sxu1ZbUplT3/q8dGER34MC6UW3bilJVjeWA7YoPuamgC27DsV2a59WitQJQUHekkOOXqL2Xlvi1SS1Vq7cwvcUJm46bLd85epPj281KtDaluLkQR7rNUGqgthDYXxoZE+W26PP3XjIS7Ptuf2y+NbpLWfW0e+eU7EPvlTQtrUSLl8dzfz/medg8Mnl8TFnY1y3sOrhtJTSxaCMgekj659b8bVev4qY53363dVttJo4ri31FBoG+iqHbPOmtlAclgvJVTcgg1lhJJ2aRmM0ow5dCtsVGwWVe7sMpsRN24QGs4chGTLAvkA6+9vIWDOrion+5LnMWIqjDOXi9NEJDxfmCMAfXbh133Kcto1Xaa1DTRzMCuS5247j99bx4saIwtlT6QYXHa++PlSXkQCMdDJaZXLsua3m4nwmLDvCQG95sUIXDxsS5OkmVTukWmPyzGRg28pne8nD/rnGPj2bW9HUTvNLR/SkyuYg+XBVKhQYqmt5qMxRAX3eL9WXef/+Q0opdwCDcUAlLVSX3c2papSETz731b8ASyBirtmzs8w0PWaAKQO2FPCtJ1tzpj7ko/5+r2eA2q5SUzAX+5YswHJCqiGU0J2ryHrrO49dabQs5DUFM+8xtouU0RvTis0pa5hbDYgpEsLBfAQQCA+f7ke3aOF/BpU/wqOozwXAm9379/+p+MiLQLV0Sn/KbvGVkaqkzwiOKY7EZMimO285n1CmdgxnSiHphcU+kMSstgolitp7/glI6PciSZOvkk35ksJYBKXUGcOvVxmIXbMmTFoybciAQbPknOwc/EBz1upDWTEXW0V2GV+oiDXhpdJ10xiuaPT0YcJcjME8p83kGvr+nDVpDLJ5Z0FbDRhic073Qk8VxhgYiDEBNapP/8Y4T8+wGZ2mNYzGGBo9OM0wqWrUZ4CF0Ux0moOV3ce4hCSlZXUK6VNBEWXssciK7zKvBq3KaTPmTFRnWNd3ByiuUCUTZu/if+8GfQY=) format("woff2")}
+  .brew-scene{border-radius:20px;overflow:hidden;border:3px solid #eebe82;line-height:0;background:#fdf3dc}
+  .brew-scene-svg{width:100%;height:auto;display:block}
+
+  /* ===== PC 网页版适配（仅 web 版，安卓源文件不受影响） ===== */
+  button{cursor:pointer}
+  button:hover{filter:brightness(1.04)}
+  button:focus-visible{outline:3px solid #c98a4b;outline-offset:2px}
+  .pc-bar{position:fixed;right:16px;top:16px;z-index:80;display:flex;flex-direction:column;gap:8px}
+  .pc-bar button{border:2px solid #eebe82;background:#fffef8ee;color:#7a5230;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:900;box-shadow:0 6px 16px #8a5a2b26}
+  .pc-hint{position:fixed;left:16px;bottom:16px;z-index:80;max-width:248px;background:#fffef8e6;border:2px solid #eebe82;border-radius:18px;padding:12px 14px;color:#8a623f;font-size:13px;line-height:1.7;box-shadow:0 8px 20px #8a5a2b22}
+  .pc-hint b{color:#5d402a}
+  @media(max-width:1120px){.pc-hint{display:none}}
+  @media(min-width:760px){
+    body{background:radial-gradient(circle at 15% 10%,#ffe9bd 0 180px,transparent 182px),radial-gradient(circle at 88% 85%,#ffd7df 0 200px,transparent 202px),linear-gradient(135deg,#f3d9a4,#eecfa0)}
+    .phone{max-width:540px;margin:20px auto 28px;min-height:calc(100dvh - 48px);border-radius:38px;border:3px solid #e8c48d}
+    .nav{width:min(508px,calc(100% - 24px));bottom:20px}
+    .scene{height:340px}
+  }
+  body.compact .phone{zoom:.72}
+  body.compact .nav{zoom:.85}
+  body.compact .pc-hint{display:none}
+  /* 老板键伪装页 */
+  #bossOverlay{position:fixed;inset:0;z-index:999;background:#eef0f2;color:#1f2328;display:none;font-family:Arial,"Microsoft YaHei",sans-serif}
+  #bossOverlay.show{display:block}
+  .boss-top{background:#217346;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;font-size:15px}
+  .boss-top b{font-size:16px}.boss-top span{opacity:.85;font-size:13px}
+  .boss-tools{background:#f7f7f7;border-bottom:1px solid #d6d9dc;padding:7px 18px;color:#444;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .boss-sheet{margin:18px auto;max-width:1060px;background:#fff;border:1px solid #d6d9dc;box-shadow:0 2px 10px #0001;padding:22px 26px 28px}
+  .boss-sheet h2{margin:0 0 4px;font-size:20px;font-weight:600}
+  .boss-sheet p{margin:0 0 16px;color:#666;font-size:13px}
+  .boss-sheet table{border-collapse:collapse;width:100%;font-size:13.5px}
+  .boss-sheet th,.boss-sheet td{border:1px solid #d9dde1;padding:8px 10px;text-align:right;font-variant-numeric:tabular-nums}
+  .boss-sheet th{background:#eef3ee;font-weight:600}
+  .boss-sheet td:first-child,.boss-sheet th:first-child{text-align:left}
+  .boss-sheet tr.total td{font-weight:700;background:#f4f7f4}
+  .boss-note{margin-top:14px;color:#777;font-size:12.5px;line-height:1.7}
+  #saveText{width:100%;height:110px;border:2px solid #eebe82;border-radius:14px;padding:10px;font-size:12px;word-break:break-all;resize:vertical;background:#fffdf4;color:#5d402a}
+  .save-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .save-actions button{font-size:15px!important;padding:11px 20px!important}
+  .save-actions .ghost{background:#d8c3a5!important;color:#5d402a!important}
+@font-face{font-family:"Liu Jian Mao Cao";src:url(data:font/woff2;base64,d09GMgABAAAAAAc0AA0AAAAADMwAAAblAAEAxAAAAAAAAAAAAAAAAAAAAAAAAAAAHAoGYABMEQgKkGiMfAE2AiQDDgsMAAQgBYQIByAMBxvwCaOipJBVAP7ywCZDXUH7i1AQJoqBEGKI9YwE22ze1hqprW8y8tO/MrEebL+SK3v4gGs2l+Lh//f7tc+972Ge8CyaiNo8m7QEJYhGadBp0kbSNPU46/8x7n3fxMBGsLVdX1bJa85VxP+WZK3Nd9P8z4Ub+Dq+wIK38PdCfM8pzocx6EAHW2xxwSGHKQY8hRzKWJTXuWhUqFCxRemmNL0MKrZQA1IGVh7UqdYrveCk3jg0AD6RLzwJL+mVXnKdjWUo0xid2f+6lK9HK+AnP/EI9pdS6aX5ztLFVtMKSIgicJh0lYBqTiC6rTBhLwsxmZ70uang4ov8Jy6VpIPUDszH0djk9ENCpVCNK2fmsp3wXG+7bMqTlcgf0wDoPojzfv1+LpWkMt0BJeI02uQ36tRI0kpb0+SO97KpMrhfvP4hq88Tt9OCIJhTGqOl1CmNJM3laVbRwEqESZYJwJmuUCQ/SbXB+OJ559qGNOk4/oj0lJiDZpJGz0/wm3KCaFLGCqtaggU0gaUmsvq8lURqz7FujeSPsmal7kp2LAwVQ3xL8dYmJZnw6q64zzWTAA5NL+DleIP8FTTbeo9lGxvu2Gu1S9pezm2u4fQl4Eusn1a1BdyIYUMj4zeDPmgqSnQiPnXaDFeUrsY+7wP2siTxQEltVd3doQozhhXga4q2d4itxcbe/WTpeDSb5Su7pxnRPUQzDZWgZhhmnUu6TC2Z9JtI2iVdMlhTVNXMSVB5fjuU5R7FunPVwXKcQUcN/fraGvH/aKunzLQHyYNp6qdEe7or77WJ1ypWftSSr1cUrqFiS1dxXk5o6b2RNbZmJdXtAC+CLgOHawmfmvp2waLYm1NQKE+VoKsNqcdhpThWw1SYxVHkW3vBIFmNO8rtLBPUTEKOhQM86LIgemCrmhCsnjIcHnuo6580kmimoMgxz7upFy0tiQ6xqyiloHCAaa9xjD2tp2BFDTWdwRBx8tQ/COcJpP9QLtFYPQXNwEeH1rcrujjM0zlbNfK8E85AQU0kNZJH3yG23Dh2eBgrB3iX/6st9XkRNE1FrDe0k8QoLezr4AXgjfFhmFDRCbgv906dXHBPJIlXtSwz61qkk/qnmO0CHHHGoMJhjnPi8fpk/eTin68jEmjssFqqSg01DsVkmwEcyR7SjvSSqS2/2iyRKPaO+49Nh4D5FsVEM8/W12LGUOHJMCxlxWZDmSUF17iK/bka2hkFzXf8xfA5FQk1nYiPWPnK79pRiJpLXu0Z8gMqBOcJ/wcFr7J/qwWJQEY8Nj5anvpbzdZlzSQisSRjM/bNrwnpyXrKttsafKnQdKAQHsohyoXXhMjAoLeW8tW8szeSfyqEEGpiHQAkg6sxu1ZbUplT3/q8dGER34MC6UW3bilJVjeWA7YoPuamgC27DsV2a59WitQJQUHekkOOXqL2Xlvi1SS1Vq7cwvcUJm46bLd85epPj281KtDaluLkQR7rNUGqgthDYXxoZE+W26PP3XjIS7Ptuf2y+NbpLWfW0e+eU7EPvlTQtrUSLl8dzfz/medg8Mnl8TFnY1y3sOrhtJTSxaCMgekj659b8bVev4qY53363dVttJo4ri31FBoG+iqHbPOmtlAclgvJVTcgg1lhJJ2aRmM0ow5dCtsVGwWVe7sMpsRN24QGs4chGTLAvkA6+9vIWDOrion+5LnMWIqjDOXi9NEJDxfmCMAfXbh133Kcto1Xaa1DTRzMCuS5247j99bx4saIwtlT6QYXHa++PlSXkQCMdDJaZXLsua3m4nwmLDvCQG95sUIXDxsS5OkmVTukWmPyzGRg28pne8nD/rnGPj2bW9HUTvNLR/SkyuYg+XBVKhQYqmt5qMxRAX3eL9WXef/+Q0opdwCDcUAlLVSX3c2papSETz731b8ASyBirtmzs8w0PWaAKQO2FPCtJ1tzpj7ko/5+r2eA2q5SUzAX+5YswHJCqiGU0J2ryHrrO49dabQs5DUFM+8xtouU0RvTis0pa5hbDYgpEsLBfAQQCA+f7ke3aOF/BpU/wqOozwXAm9379/+p+MiLQLV0Sn/KbvGVkaqkzwiOKY7EZMimO285n1CmdgxnSiHphcU+kMSstgolitp7/glI6PciSZOvkk35ksJYBKXUGcOvVxmIXbMmTFoybciAQbPknOwc/EBz1upDWTEXW0V2GV+oiDXhpdJ10xiuaPT0YcJcjME8p83kGvr+nDVpDLJ5Z0FbDRhic073Qk8VxhgYiDEBNapP/8Y4T8+wGZ2mNYzGGBo9OM0wqWrUZ4CF0Ux0moOV3ce4hCSlZXUK6VNBEWXssciK7zKvBq3KaTPmTFRnWNd3ByiuUCUTZu/if+8GfQY=) format("woff2")}
+  .brew-scene{border-radius:20px;overflow:hidden;border:3px solid #eebe82;line-height:0;background:#fdf3dc}
+  .brew-scene-svg{width:100%;height:auto;display:block}
+  #brewModal{padding:10px}
+  #brewModal .modal-card{max-width:430px;max-height:calc(100dvh - 20px);overflow:hidden;padding:12px 14px 14px;display:flex;flex-direction:column}
+  #brewModal h2{margin:2px 0 4px;font-size:22px}
+  #brewModal #brewText{margin:0 0 8px;font-size:14px;line-height:1.45}
+  #brewModal .brew-scene{flex:0 1 auto;min-height:0;display:flex;justify-content:center}
+  #brewModal .brew-scene-svg{width:auto;max-width:100%;height:min(46dvh,600px)}
+  #brewModal [hidden]{display:none!important}
+  .brew-actions{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:nowrap;min-height:52px;margin-top:4px}
+  #brewTrack[hidden]{display:block!important;visibility:hidden}
+  #brewLabels[hidden]{display:flex!important;visibility:hidden}
+  #brewFeedback{display:grid;place-items:center;text-align:center;line-height:1.4}
+  .brew-actions button{flex:0 1 auto;min-height:48px;padding:12px 18px;white-space:nowrap}
+  #brewSkip{background:#a8c8a0;color:#2e4a28}
+  #brewHold{touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(135deg,#c98a4b,#a96a32)}
+  #brewHold.on{background:linear-gradient(135deg,#e8836b,#c95a3c)}
+  @media(max-height:700px){
+    #brewModal .brew-scene-svg{height:min(40dvh,600px)}
+    #brewModal #brewText{display:none}
+    #brewModal h2{font-size:19px}
+    #brewFeedback{min-height:38px!important;margin:4px 0!important}
+  }
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="awning" id="awning"></div>
+  <div class="sign"><h1>Sunny 的奶茶小店</h1><p>没技能的 W × AI 店长 Sunny · 蜜兰香茶室</p></div>
+  <div class="bar">
+    <span class="coin"><small>金币</small><span id="coins">0</span></span>
+    <span><small>自动收入 / 秒</small>+<span id="persec">0</span></span>
+    <span><small>小店等级</small>Lv.<span id="level">1</span></span>
+  </div>
+
+  <section class="scene" id="scene" aria-label="点店面做一杯奶茶">
+    <div class="lamp" style="left:18%"></div><div class="lamp" style="left:34%"></div><div class="lamp" style="right:16%"></div>
+    <div class="rank" id="rank">路边小摊</div><div class="weather" id="weather"></div>
+    <div class="menu" id="menu"></div>
+    <div class="bubble"><span id="bubbleText">点我做奶茶！</span><small id="bubbleSub">客人等着呢</small></div>
+    <div class="decor-wall" id="decorWall"></div>
+    <div class="sunny-wrap" id="sunnyWrap"><div class="sunny" id="sunny">
+      <div class="crown" id="crown">👑</div><div class="sprout"></div><div class="bow" id="bow"><i></i></div>
+      <div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div>
+      <div class="mouth"></div><div class="apron" id="apron">店长</div>
+    </div></div>
+    <div class="partners" id="partners"></div>
+    <button class="golden" id="golden" hidden>✨ 黄金客人</button>
+    <div class="counter" id="counter"></div>
+    <div class="steam s1"><i></i><i></i><i></i></div><div class="steam s2"><i></i><i></i><i></i></div>
+    <div class="decor-fg" id="decorWallFg"></div>
+    <div class="scene-hint">👆 点店面做奶茶</div>
+  </section>
+
+  <div class="toppings"><b>选配料</b><span id="toppingBox" style="display:contents"></span></div>
+  <div class="combo" id="comboBox"><span id="comboText">连击 0</span><div class="progress"><i id="comboProgress" style="width:0%"></i></div><span>25 连击进入热潮</span></div>
+  <button class="tap" id="tap">点我做一杯<small id="tapSub">完成订单有额外奖励</small></button>
+  <div class="event" id="event"></div>
+
+  <section class="guide" id="guideCard"></section>
+
+  <section class="order">
+    <div class="avatar" id="customerAvatar">🐰</div>
+    <div class="order-main">
+      <b id="orderTitle">客人订单</b>
+      <small id="orderSub"></small>
+      <div class="progress"><i id="orderProgress"></i></div>
+    </div>
+    <div class="reward"><small>完成奖励</small><span id="orderReward"></span></div>
+    <button class="order-switch" id="orderSwitch">一键搭配</button>
+  </section>
+
+  <section class="guest" id="guestCard"></section>
+
+  <section class="guest" id="dailyPotCard" style="background:linear-gradient(135deg,#eaf6ec,#fff3d6);border-color:#8fbf7f"></section>
+
+<div class="mini-row"><button class="mini" id="rainBtn">🫧 珍珠雨</button><button class="mini" id="brewBtn" style="background:linear-gradient(135deg,#c98a4b,#a96a32)">🍵 盖碗泡单丛</button></div>
+
+  <section class="panel" id="panel"></section>
+  <div class="settings">
+    进度会自动存档，关掉页面小伙伴也会继续赚钱。<br>网页版存档保存在这个浏览器里，与手机不互通；换电脑可用存档导出 / 导入。<br>
+    <button id="soundBtn"></button> · <button id="vibrateBtn"></button> · <button id="privacyBtn">隐私政策</button> · <button id="resetBtn">重新开店</button>
+  </div>
+</main>
+
+<nav class="nav" id="nav">
+  <button data-tab="shop" class="sel"><span>🧋</span>小店</button>
+  <button data-tab="upgrade"><span>⬆️</span>升级</button>
+  <button data-tab="tasks"><span>🎯</span>任务</button>
+  <button data-tab="tea"><span>🍵</span>茶室</button><button data-tab="collection"><span>📖</span>图鉴</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<div class="pc-bar" id="pcBar">
+  <button id="bossBtn" title="快捷键 B 或 Esc">📄 老板键 (B)</button>
+  <button id="compactBtn" title="把界面缩小，放在屏幕角落">🔎 紧凑模式</button>
+  <button id="saveBtn" title="导出或导入存档文本">💾 存档</button>
+</div>
+<div class="pc-hint"><b>电脑小提示</b><br>空格 = 做一杯奶茶<br>B / Esc = 老板键，再按恢复<br>紧凑模式可把小店缩到角落<br>存档只存在这个浏览器，与手机不互通</div>
+<div id="bossOverlay" aria-hidden="true">
+  <div class="boss-top"><b>季度报表.xlsx</b><span>已保存</span><span style="margin-left:auto">共享</span></div>
+  <div class="boss-tools"><span>文件</span><span>开始</span><span>插入</span><span>公式</span><span>数据</span><span>审阅</span><span>视图</span></div>
+  <div class="boss-sheet">
+    <h2>2026 年第四季度经营报表</h2>
+    <p>统计周期：2026-10-01 至 2026-12-31 · 单位：万元 · 数据状态：已复核</p>
+    <table>
+      <tr><th>项目</th><th>10 月</th><th>11 月</th><th>12 月</th><th>本季合计</th><th>环比</th><th>完成率</th></tr>
+      <tr><td>营业收入</td><td>128.40</td><td>142.75</td><td>156.20</td><td>427.35</td><td>+8.6%</td><td>103.2%</td></tr>
+      <tr><td>营业成本</td><td>74.18</td><td>80.63</td><td>87.91</td><td>242.72</td><td>+7.4%</td><td>—</td></tr>
+      <tr><td>毛利</td><td>54.22</td><td>62.12</td><td>68.29</td><td>184.63</td><td>+10.4%</td><td>43.2%</td></tr>
+      <tr><td>销售费用</td><td>16.35</td><td>17.02</td><td>18.44</td><td>51.81</td><td>+5.1%</td><td>—</td></tr>
+      <tr><td>管理费用</td><td>12.80</td><td>12.65</td><td>13.10</td><td>38.55</td><td>+1.2%</td><td>—</td></tr>
+      <tr><td>研发投入</td><td>9.60</td><td>10.25</td><td>11.30</td><td>31.15</td><td>+8.9%</td><td>—</td></tr>
+      <tr><td>财务费用</td><td>1.42</td><td>1.38</td><td>1.35</td><td>4.15</td><td>-2.8%</td><td>—</td></tr>
+      <tr class="total"><td>营业利润</td><td>14.05</td><td>20.82</td><td>24.10</td><td>58.97</td><td>+16.7%</td><td>112.5%</td></tr>
+      <tr><td>经营现金流</td><td>18.63</td><td>24.17</td><td>27.54</td><td>70.34</td><td>+12.3%</td><td>—</td></tr>
+      <tr><td>应收账款</td><td>32.18</td><td>29.74</td><td>26.91</td><td>26.91</td><td>-9.5%</td><td>—</td></tr>
+    </table>
+    <div class="boss-note">备注：12 月数据为预估值，待财务部月末结账后更新。下季度重点：控制销售费用率，推进应收账款回收，研发投入维持在收入的 7% 左右。</div>
+  </div>
+</div>
+<div class="modal" id="saveModal"><div class="modal-card" style="text-align:left;max-width:460px">
+  <h2 style="text-align:center">存档导出 / 导入</h2>
+  <p>网页版存档保存在这个浏览器里，与手机不互通。换电脑时：先在旧电脑点「生成导出文本」并复制保存，再到新电脑粘贴到下面点「导入并覆盖」。</p>
+  <textarea id="saveText" placeholder="导出文本会出现在这里；导入时把文本粘贴到这里"></textarea>
+  <div class="save-actions">
+    <button id="exportBtn">生成导出文本</button>
+    <button id="copySaveBtn">复制</button>
+    <button id="importBtn">导入并覆盖</button>
+    <button id="saveClose" class="ghost">关闭</button>
+  </div>
+</div></div>
+
+<div class="modal" id="brewModal"><div class="modal-card">
+  <h2 id="brewTitle">盖碗泡单丛</h2>
+  <p id="brewText">投茶、注水、出汤、分茶，一共泡 3 泡。</p>
+  <div class="brew-scene"><svg viewBox="0 0 720 1060" class="brew-scene-svg" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bs-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3dc"/><stop offset="1" stop-color="#f6dfae"/></linearGradient>
+<linearGradient id="bs-tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c948"/><stop offset="1" stop-color="#dd8a1d"/></linearGradient>
+<linearGradient id="bs-kettleGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d9aa6"/><stop offset=".55" stop-color="#557684"/><stop offset="1" stop-color="#3f5c66"/></linearGradient>
+<linearGradient id="bs-porcelain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f0e2c4"/></linearGradient>
+<linearGradient id="bs-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0d2"/><stop offset=".62" stop-color="#f7e0b2"/><stop offset="1" stop-color="#eecf96"/></linearGradient>
+<linearGradient id="bs-windowLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffe9ae"/><stop offset="1" stop-color="#f7cf82"/></linearGradient>
+<linearGradient id="bs-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a3f"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>
+<radialGradient id="bs-lampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="bs-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset="1" stop-color="#6fb7d6"/></linearGradient>
+<!-- gaiwan bowl interior: rim y745, bottom y838, centre x345 -->
+<clipPath id="bs-windowClip"><rect x="34" y="256" width="188" height="310" rx="10"/></clipPath>
+<clipPath id="bs-gaiwanClip"><path d="M282 748 C288 812 312 840 345 840 C378 840 402 812 408 748 L400 730 Q345 752 290 730 Z"/></clipPath>
+<!-- pitcher interior: rim y752, bottom y845, centre x488 -->
+<clipPath id="bs-pitcherClip"><path d="M440 756 C446 818 464 848 488 848 C512 848 530 818 536 756 L528 738 Q488 758 448 738 Z"/></clipPath>
+<!-- cup interior: rim y788, bottom y848, centre x605 -->
+<clipPath id="bs-cupClip"><path d="M568 788 C572 818 584 838 594 844 L616 844 C626 838 638 818 642 788 Q605 800 568 788 Z"/></clipPath>
+</defs>
+<!-- ===== hand-drawn tea room background ===== -->
+<rect width="720" height="1280" fill="url(#bs-wall)"/>
+<!-- wall panel seams -->
+<g stroke="#e3c184" stroke-width="3" opacity=".55">
+<path d="M0 300 H720"/><path d="M0 640 H720"/></g>
+<!-- wooden wainscot -->
+<rect x="0" y="980" width="720" height="300" fill="#d9a960"/>
+<g stroke="#b98343" stroke-width="4" opacity=".7">
+<path d="M90 980 V1280"/><path d="M210 980 V1280"/><path d="M330 980 V1280"/><path d="M450 980 V1280"/><path d="M570 980 V1280"/><path d="M690 980 V1280"/></g>
+<rect x="0" y="968" width="720" height="16" fill="url(#bs-wood)"/>
+<!-- lattice window, left, warm light + greenery outside -->
+<g id="bs-window">
+  <rect x="30" y="252" width="196" height="318" rx="14" fill="url(#bs-windowLight)" stroke="#8a5a2e" stroke-width="10"/>
+  <!-- greenery outside -->
+  <g clip-path="url(#bs-windowClip)"><g fill="#8fbf72">
+    <circle cx="70" cy="520" r="46"/><circle cx="128" cy="548" r="54"/><circle cx="190" cy="516" r="42"/>
+    <circle cx="98" cy="470" r="34" fill="#a8d18a"/><circle cx="168" cy="462" r="30" fill="#a8d18a"/></g>
+  <g fill="#6f9e52" opacity=".85">
+    <ellipse cx="82" cy="430" rx="26" ry="12" transform="rotate(-28 82 430)"/>
+    <ellipse cx="150" cy="404" rx="28" ry="12" transform="rotate(24 150 404)"/>
+    <ellipse cx="196" cy="444" rx="24" ry="11" transform="rotate(-18 196 444)"/>
+    <ellipse cx="64" cy="376" rx="22" ry="10" transform="rotate(30 64 376)"/></g>
+  <circle cx="178" cy="312" r="26" fill="#fff3c4"/></g>
+  <!-- lattice bars -->
+  <g stroke="#8a5a2e" stroke-width="7">
+    <path d="M95 252 V570"/><path d="M161 252 V570"/>
+    <path d="M30 358 H226"/><path d="M30 464 H226"/></g>
+  <rect x="30" y="252" width="196" height="318" rx="14" fill="none" stroke="#6b4423" stroke-width="4"/>
+  <!-- bamboo blind, half rolled -->
+  <g>
+    <rect x="22" y="238" width="212" height="26" rx="13" fill="#c9a86a" stroke="#a87f3f" stroke-width="3"/>
+    <g stroke="#a87f3f" stroke-width="3" opacity=".8">
+      <path d="M34 252 H222"/><path d="M34 260 H222"/></g>
+    <rect x="34" y="264" width="188" height="64" fill="#e0c184" opacity=".92"/>
+    <g stroke="#b98d4f" stroke-width="3">
+      <path d="M34 280 H222"/><path d="M34 296 H222"/><path d="M34 312 H222"/>
+      <path d="M66 264 V328"/><path d="M128 264 V328"/><path d="M190 264 V328"/></g>
+    <rect x="34" y="324" width="188" height="9" rx="4" fill="#a87f3f"/>
+    <path d="M206 333 v34" stroke="#8a5a2e" stroke-width="3"/><circle cx="206" cy="372" r="6" fill="#c96f4a"/>
+  </g>
+  <!-- warm light spill -->
+  <polygon points="226,300 470,640 300,700 226,540" fill="#ffe9a8" opacity=".20"/>
+</g>
+<!-- tea shelf, right, with jars -->
+<g id="bs-shelf">
+  <g stroke="#8a5a2e" stroke-width="8" stroke-linecap="round">
+    <path d="M548 352 V612"/><path d="M692 352 V612"/></g>
+  <rect x="532" y="428" width="176" height="14" rx="6" fill="url(#bs-wood)"/>
+  <rect x="532" y="532" width="176" height="14" rx="6" fill="url(#bs-wood)"/>
+  <rect x="532" y="612" width="176" height="14" rx="6" fill="url(#bs-wood)"/>
+  <!-- top shelf jars -->
+  <g stroke="#55755a" stroke-width="3">
+    <rect x="552" y="378" width="42" height="50" rx="9" fill="#7a9e7e"/>
+    <rect x="606" y="368" width="48" height="60" rx="10" fill="#a8c8a0"/>
+    <rect x="662" y="382" width="38" height="46" rx="9" fill="#7a9e7e"/></g>
+  <g fill="#55755a"><rect x="548" y="368" width="50" height="13" rx="6"/><rect x="602" y="358" width="56" height="13" rx="6"/><rect x="658" y="372" width="46" height="13" rx="6"/></g>
+  <text x="630" y="408" text-anchor="middle" font-size="21" fill="#2e4a28">单丛</text>
+  <!-- middle shelf: teapot + cups -->
+  <g>
+    <ellipse cx="580" cy="506" rx="30" ry="24" fill="#b56545" stroke="#8a4630" stroke-width="3"/>
+    <path d="M604 498 Q626 490 630 476 L640 482 Q634 500 612 510 Z" fill="#b56545" stroke="#8a4630" stroke-width="3"/>
+    <path d="M556 496 Q540 506 556 520" stroke="#8a4630" stroke-width="6" fill="none"/>
+    <circle cx="580" cy="480" r="7" fill="#8a4630"/>
+    <g fill="#fffaf0" stroke="#c9a86a" stroke-width="3">
+      <path d="M646 502 h34 l-5 26 h-24 Z"/><path d="M652 474 h34 l-5 24 h-24 Z"/></g>
+  </g>
+  <!-- bottom shelf jars -->
+  <g stroke="#8a5a2e" stroke-width="3">
+    <rect x="550" y="562" width="52" height="50" rx="10" fill="#c98f52"/>
+    <rect x="618" y="552" width="58" height="60" rx="11" fill="#d9a960"/></g>
+  <g fill="#8a5a2e"><rect x="546" y="552" width="60" height="13" rx="6"/><rect x="614" y="542" width="66" height="13" rx="6"/></g>
+  <text x="576" y="596" text-anchor="middle" font-size="20" fill="#fff3d6">蜜兰</text>
+  <text x="647" y="590" text-anchor="middle" font-size="20" fill="#6b4423">鸭屎</text>
+</g>
+<!-- hanging lamp -->
+<g id="bs-lamps">
+  <circle cx="398" cy="128" r="92" fill="url(#bs-lampGlow)"/>
+  <path d="M398 0 V84" stroke="#8a5a2e" stroke-width="5"/>
+  <path d="M348 126 Q398 76 448 126 L430 152 Q398 136 366 152 Z" fill="#e8b45a" stroke="#b98343" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="398" cy="146" r="14" fill="#fff3c4"/>
+</g>
+<!-- potted plant by window -->
+<g id="bs-plant">
+  <path d="M52 792 L116 792 L106 856 L62 856 Z" fill="#c96f4a" stroke="#a85436" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="46" y="778" width="76" height="18" rx="8" fill="#a85436"/>
+  <g stroke="#5d8a4a" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M84 780 Q70 730 44 712"/><path d="M84 780 Q84 724 84 700"/><path d="M84 780 Q100 732 126 716"/></g>
+  <g fill="#7aa95c">
+    <ellipse cx="40" cy="706" rx="24" ry="12" transform="rotate(-32 40 706)"/>
+    <ellipse cx="84" cy="692" rx="26" ry="13" transform="rotate(-6 84 692)"/>
+    <ellipse cx="130" cy="710" rx="24" ry="12" transform="rotate(28 130 710)"/>
+    <ellipse cx="60" cy="728" rx="20" ry="10" transform="rotate(-18 60 728)"/>
+    <ellipse cx="110" cy="732" rx="20" ry="10" transform="rotate(16 110 732)"/></g>
+</g>
+<!-- calligraphy on wall: grass-script Cha Dao Dao Cha, 2x2 -->
+<g id="bs-calligraphy">
+<rect x="504" y="40" width="200" height="14" rx="7" fill="url(#bs-wood)"/>
+<rect x="512" y="54" width="184" height="184" rx="10" fill="#e8cf9e" stroke="#c98f4e" stroke-width="5"/>
+<rect x="524" y="66" width="160" height="160" rx="6" fill="#fffaf0"/>
+<g stroke="#d9b36c" stroke-width="2" stroke-dasharray="5 6" opacity=".35">
+<path d="M604 70 V222"/><path d="M528 146 H680"/></g>
+<g font-family="'Liu Jian Mao Cao',serif" font-size="78" fill="#3d2b18" text-anchor="middle">
+<text x="564" y="138">茶</text><text x="644" y="138">道</text>
+<text x="564" y="218">倒</text><text x="644" y="218">茶</text></g>
+<g><rect x="652" y="196" width="26" height="26" rx="4" fill="#c0392b" opacity=".92"/>
+<text x="665" y="207" text-anchor="middle" font-size="10" fill="#fff3d6">茶</text>
+<text x="665" y="219" text-anchor="middle" font-size="10" fill="#fff3d6">印</text></g>
+<rect x="504" y="238" width="200" height="14" rx="7" fill="url(#bs-wood)"/>
+</g>
+
+<!-- rabbit guest behind table: simple Xiaoman (restored) -->
+<g id="bs-rabbit">
+  <g id="bs-ears">
+  <ellipse cx="318" cy="330" rx="27" ry="88" fill="#fdfdfd" stroke="#d9c8ae" stroke-width="4" transform="rotate(-9 318 330)"/>
+  <ellipse cx="402" cy="330" rx="27" ry="88" fill="#fdfdfd" stroke="#d9c8ae" stroke-width="4" transform="rotate(9 402 330)"/>
+  <ellipse cx="318" cy="340" rx="12" ry="58" fill="#f6b8c4" transform="rotate(-9 318 340)"/>
+  <ellipse cx="402" cy="340" rx="12" ry="58" fill="#f6b8c4" transform="rotate(9 402 340)"/></g>
+  <ellipse id="bs-head" cx="360" cy="478" rx="108" ry="98" fill="#fdfdfd" stroke="#d9c8ae" stroke-width="4"/>
+  <circle cx="326" cy="462" r="10" fill="#333"/><circle cx="394" cy="462" r="10" fill="#333"/>
+  <circle cx="330" cy="458" r="3.5" fill="#fff"/><circle cx="398" cy="458" r="3.5" fill="#fff"/>
+  <ellipse id="bs-nose" cx="360" cy="490" rx="11" ry="7.5" fill="#e8839b"/>
+  <path id="bs-mouth" d="M343 514 Q360 527 377 514" stroke="#8a5a3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle class="bs-cheek" cx="296" cy="498" r="15" fill="#f8c9c0" opacity=".85"/><circle class="bs-cheek" cx="424" cy="498" r="15" fill="#f8c9c0" opacity=".85"/>
+  <path id="bs-clothes" d="M292 562 Q360 600 428 562 L448 820 L272 820 Z" fill="#a8c8a0"/>
+  <rect id="bs-nameplate" x="300" y="586" width="120" height="40" rx="20" fill="#8fb487"/>
+  <text x="360" y="614" text-anchor="middle" font-size="24" fill="#2e4a28" id="bs-guestName">小满</text>
+  <!-- per-guest features: only one group shown at a time (applyGuestLook) -->
+  <g id="bs-look-0" style="display:none"><!-- 林伯: grey bun, glasses, beard -->
+    <circle cx="360" cy="372" r="26" fill="#cfcfcf" stroke="#a8a8a8" stroke-width="4"/>
+    <path d="M262 470 Q258 380 330 382 L330 410 Q292 408 288 478 Z" fill="#cfcfcf"/>
+    <path d="M458 470 Q462 380 390 382 L390 410 Q428 408 432 478 Z" fill="#cfcfcf"/>
+    <g fill="none" stroke="#6b5a43" stroke-width="5"><circle cx="326" cy="462" r="30"/><circle cx="394" cy="462" r="30"/><path d="M356 462 H364 M296 456 L272 446 M424 456 L448 446"/></g>
+    <path d="M292 512 Q360 640 428 512 Q420 600 360 612 Q300 600 292 512 Z" fill="#e8e8e8" opacity=".95"/>
+    <path d="M330 500 Q360 516 390 500 Q384 528 360 530 Q336 528 330 500 Z" fill="#d8d8d8"/>
+  </g>
+  <g id="bs-look-2" style="display:none"><!-- 阿青: fox ears + teal scarf -->
+    <path d="M272 420 L252 306 L344 372 Z" fill="#e8843c" stroke="#c96a28" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M448 420 L468 306 L376 372 Z" fill="#e8843c" stroke="#c96a28" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M282 396 L272 332 L322 370 Z" fill="#fff3e6"/>
+    <path d="M438 396 L448 332 L398 370 Z" fill="#fff3e6"/>
+    <path d="M296 552 Q360 588 424 552 L436 592 Q360 626 284 592 Z" fill="#3f8f83"/>
+    <path d="M404 580 L438 580 L430 664 L398 650 Z" fill="#357a70"/>
+  </g>
+  <g id="bs-look-3" style="display:none"><!-- 梅姐: cat ears + flower hairpin -->
+    <path d="M276 414 L262 322 L348 378 Z" fill="#8a7f8d" stroke="#6f6472" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M444 414 L458 322 L372 378 Z" fill="#8a7f8d" stroke="#6f6472" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M288 392 L282 344 L322 374 Z" fill="#f6b8c4"/>
+    <path d="M432 392 L438 344 L398 374 Z" fill="#f6b8c4"/>
+    <g><circle cx="442" cy="402" r="13" fill="#e85d83"/><circle cx="462" cy="416" r="13" fill="#f28bab"/><circle cx="452" cy="434" r="13" fill="#e85d83"/><circle cx="432" cy="422" r="13" fill="#f28bab"/><circle cx="447" cy="418" r="9" fill="#ffd873"/></g>
+    <path d="M306 446 l-14-8 M414 446 l14-8" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="bs-look-4" style="display:none"><!-- 老周: bear round ears + muzzle -->
+    <circle cx="272" cy="398" r="40" fill="#a9743f" stroke="#8a5a2e" stroke-width="4"/>
+    <circle cx="448" cy="398" r="40" fill="#a9743f" stroke="#8a5a2e" stroke-width="4"/>
+    <circle cx="272" cy="398" r="19" fill="#e8c39a"/><circle cx="448" cy="398" r="19" fill="#e8c39a"/>
+    <ellipse cx="360" cy="508" rx="46" ry="34" fill="#f6e3c8"/>
+  </g>
+  <g id="bs-look-5" style="display:none"><!-- 云朵: feather crest + beak -->
+    <path d="M330 392 Q316 316 356 292 Q362 348 352 392 Z" fill="#7ab3d9" stroke="#5b94bd" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M362 388 Q366 306 408 292 Q404 350 384 390 Z" fill="#a8d0ec" stroke="#5b94bd" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M304 398 Q276 332 306 302 Q328 348 326 394 Z" fill="#a8d0ec" stroke="#5b94bd" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M338 484 L382 484 L360 514 Z" fill="#f2a03d" stroke="#d98a1e" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M296 552 Q360 588 424 552 L436 592 Q360 626 284 592 Z" fill="#ffffff" opacity=".85"/>
+  </g>
+  <g id="bs-look-sunny" style="display:none"><!-- free brew: Sunny sprout + apron -->
+    <path d="M360 388 Q360 348 360 330" stroke="#5d8a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="330" cy="322" rx="30" ry="15" fill="#7aa95c" transform="rotate(-28 330 322)"/>
+    <ellipse cx="392" cy="322" rx="30" ry="15" fill="#8fbf6f" transform="rotate(28 392 322)"/>
+    <path d="M316 580 L404 580 L416 720 L304 720 Z" fill="#fff8e2" stroke="#e3c184" stroke-width="4"/>
+    <text x="360" y="660" text-anchor="middle" font-size="30" fill="#a96a32">店长</text>
+  </g>
+</g>
+<g id="bs-hearts" font-size="42" fill="#e8839b" opacity="0">
+<text x="215" y="430">♥</text><text x="465" y="415">♥</text><text x="345" y="360">♥</text></g>
+
+<!-- table: surface band y792-884, front below -->
+<path d="M18 792 L702 792 L720 884 L0 884 Z" fill="#c98f52"/>
+<path d="M0 884 L720 884 L720 1045 L0 1045 Z" fill="#a9713d"/>
+<path d="M0 884 L720 884 L720 902 L0 902 Z" fill="#8a5a2e"/>
+<ellipse cx="360" cy="862" rx="335" ry="30" fill="#8a5a2e"/>
+<ellipse cx="360" cy="855" rx="335" ry="30" fill="#9c6a36"/>
+<!-- soft shadows under each vessel, all bottoms ~855 -->
+<g fill="#7c4f24" opacity=".45">
+<ellipse cx="105" cy="858" rx="62" ry="10"/><ellipse cx="212" cy="858" rx="46" ry="9"/>
+<ellipse cx="345" cy="858" rx="72" ry="10"/><ellipse cx="488" cy="858" rx="56" ry="10"/>
+<ellipse cx="605" cy="858" rx="46" ry="9"/></g>
+
+<!-- tea canister, centre x212, bottom y855 -->
+<g id="bs-canister">
+<rect x="172" y="738" width="80" height="117" rx="13" fill="#7a9e7e" stroke="#55755a" stroke-width="4"/>
+<rect x="165" y="716" width="94" height="30" rx="11" fill="#55755a"/>
+<text x="212" y="808" text-anchor="middle" font-size="30" fill="#fff">单丛</text></g>
+<!-- water stream: kettle spout (moved) -> gaiwan centre -->
+<path id="bs-waterStream" d="M330 618 Q342 682 345 738" stroke="url(#bs-water)" stroke-width="17" fill="none" stroke-linecap="round" opacity="0"/>
+
+<!-- kettle: Chaozhou suishou pao, centre x105, bottom y855, spout tip ~(218,682) -->
+<g id="bs-kettle">
+  <!-- rattan overhead handle -->
+  <path d="M64 748 Q56 646 106 636 Q156 646 150 742" stroke="#8a5a2e" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M64 748 Q56 646 106 636 Q156 646 150 742" stroke="#c98f4e" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="7 9" opacity=".8"/>
+  <circle cx="64" cy="750" r="9" fill="#3f5c66"/><circle cx="150" cy="744" r="9" fill="#3f5c66"/>
+  <!-- slender upcurved spout -->
+  <path d="M150 772 C182 748 202 716 211 676 L228 686 C218 728 194 762 162 788 Z" fill="url(#bs-kettleGrad)" stroke="#33505a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="217" cy="682" rx="9" ry="5" fill="#2c454e" transform="rotate(38 217 682)"/>
+  <!-- squat round body, flat base -->
+  <path d="M38 786 C38 742 68 714 107 714 C146 714 176 742 176 786 C176 826 152 850 120 854 L94 854 C62 850 38 828 38 786 Z" fill="url(#bs-kettleGrad)" stroke="#33505a" stroke-width="4"/>
+  <path d="M56 756 Q52 804 74 834" stroke="#cfe0e6" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="107" cy="852" rx="34" ry="6" fill="#33505a" opacity=".55"/>
+  <!-- shoulder + lid + wooden knob -->
+  <ellipse cx="107" cy="716" rx="40" ry="11" fill="#476a76" stroke="#33505a" stroke-width="3"/>
+  <path d="M74 714 Q80 690 107 688 Q134 690 140 714 Q107 724 74 714 Z" fill="#5b7d8a" stroke="#33505a" stroke-width="3"/>
+  <rect x="102" y="678" width="10" height="12" rx="3" fill="#6b4423"/>
+  <circle cx="107" cy="672" r="10" fill="#8a5a2e" stroke="#6b4423" stroke-width="3"/>
+</g>
+
+<!-- gaiwan sancai: lid / flared bowl / saucer, centre x345, rim y740, saucer bottom y855 -->
+<g id="bs-saucer">
+  <ellipse cx="345" cy="849" rx="78" ry="14" fill="url(#bs-porcelain)" stroke="#c9a86a" stroke-width="4"/>
+  <ellipse cx="345" cy="847" rx="54" ry="9" fill="none" stroke="#d9b36c" stroke-width="2.5"/>
+  <ellipse cx="345" cy="846" rx="30" ry="5.5" fill="#e8d9b8"/>
+</g>
+<g id="bs-gaiwan">
+  <g clip-path="url(#bs-gaiwanClip)"><rect id="bs-gaiwanTea" x="278" y="840" width="134" height="120" fill="url(#bs-tea)"/>
+  <g id="bs-leavesIn"></g></g>
+  <!-- bowl: flared rim, curved belly, foot ring; translucent porcelain so water level shows -->
+  <path d="M274 740 C276 778 292 812 314 833 C326 844 336 848 345 848 C354 848 364 844 376 833 C398 812 414 778 416 740 Q345 762 274 740 Z" fill="url(#bs-porcelain)" opacity=".48" stroke="#b98d4f" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M322 845 L368 845 L364 855 L326 855 Z" fill="url(#bs-porcelain)" stroke="#b98d4f" stroke-width="3.5"/>
+  <!-- blue-and-white sprig pattern -->
+  <path d="M306 812 Q345 792 384 812" stroke="#7a9cc4" stroke-width="3" fill="none" opacity=".85"/>
+  <g fill="#6d92bd" opacity=".9"><circle cx="312" cy="800" r="4.5"/><circle cx="345" cy="810" r="5"/><circle cx="378" cy="800" r="4.5"/><circle cx="328" cy="820" r="3.5"/><circle cx="362" cy="820" r="3.5"/></g>
+  <!-- flared rim ring with gold edge -->
+  <ellipse cx="345" cy="740" rx="71" ry="14.5" fill="none" stroke="#d9b36c" stroke-width="5"/>
+  <ellipse cx="345" cy="740" rx="58" ry="10.5" fill="none" stroke="#c9a86a" stroke-width="2.5"/>
+  <!-- domed lid with knob -->
+  <g id="bs-lid">
+    <path d="M290 732 C296 700 318 686 345 686 C372 686 394 700 400 732 Q345 750 290 732 Z" fill="url(#bs-porcelain)" stroke="#b98d4f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M296 726 Q345 742 394 726" stroke="#d9b36c" stroke-width="3" fill="none"/>
+    <g fill="#6d92bd" opacity=".9"><circle cx="318" cy="708" r="4"/><circle cx="372" cy="708" r="4"/></g>
+    <rect x="338" y="674" width="14" height="14" rx="4" fill="#c9a86a"/>
+    <circle cx="345" cy="668" r="12" fill="#e8d9b8" stroke="#b98d4f" stroke-width="3.5"/>
+    <circle cx="345" cy="668" r="5" fill="#d9b36c"/>
+  </g>
+</g>
+<!-- gold best-water line on gaiwan (level .88 -> y~750) -->
+<g id="bs-goldLine">
+  <ellipse id="bs-goldRing" cx="345" cy="750" rx="64" ry="12" fill="none" stroke="#e9b949" stroke-width="3.5" stroke-dasharray="8 6" opacity=".55"/>
+  <path d="M405 744 L448 712" stroke="#c9962e" stroke-width="2.5" stroke-dasharray="5 5" opacity=".85"/>
+  <g id="bs-goldLabel" opacity="0"><rect x="428" y="674" width="140" height="44" rx="22" fill="#fff7e0" stroke="#d9b36c" stroke-width="3"/>
+  <text x="498" y="705" text-anchor="middle" font-size="27" font-weight="bold" fill="#a87f1f">最佳水位</text></g>
+</g>
+<g id="bs-overflow" opacity="0" fill="#6fb7d6">
+  <circle cx="282" cy="762" r="6"/><circle cx="274" cy="792" r="5"/><circle cx="408" cy="762" r="6"/><circle cx="416" cy="794" r="5"/>
+  <path d="M278 748 q-6 26 2 44" stroke="#6fb7d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M412 748 q6 26 -2 44" stroke="#6fb7d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+<!-- tea stream: gaiwan right lip -> pitcher mouth, short -->
+<path id="bs-teaStream" d="M448 738 Q470 748 486 756" stroke="url(#bs-tea)" stroke-width="11" fill="none" stroke-linecap="round" opacity="0"/>
+
+<!-- fairness pitcher: glass, eagle-beak spout right, ear handle left, centre x488, bottom y855 -->
+<g id="bs-pitcher">
+  <path d="M446 764 C416 772 408 806 432 830" stroke="#8fb2bf" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g clip-path="url(#bs-pitcherClip)"><rect id="bs-pitcherTea" x="436" y="850" width="104" height="115" fill="url(#bs-tea)"/></g>
+  <path d="M440 756 C446 818 464 848 488 848 C512 848 530 818 536 756 L528 738 Q488 758 448 738 Z" fill="#eaf5f8" opacity=".38" stroke="#8fb2bf" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- pinched eagle beak -->
+  <path d="M526 746 Q550 738 562 720 Q540 714 528 728 Q522 738 526 746 Z" fill="#eaf5f8" opacity=".75" stroke="#8fb2bf" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="488" cy="744" rx="44" ry="10" fill="none" stroke="#a8c6d2" stroke-width="4"/>
+  <path d="M456 770 Q452 812 466 836" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="488" cy="849" rx="30" ry="6" fill="#cfe4ec" opacity=".8"/>
+</g>
+<!-- tea stream: pitcher spout (moved) -> cup centre, short -->
+<path id="bs-cupStream" d="M600 718 Q606 748 605 782" stroke="url(#bs-tea)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0"/>
+
+<!-- tasting cup: flared lip, curved belly, foot ring, centre x605, rim y784, bottom y855 -->
+<g id="bs-cup">
+  <g clip-path="url(#bs-cupClip)"><rect id="bs-cupTea" x="562" y="852" width="86" height="80" fill="url(#bs-tea)"/></g>
+  <path d="M561 784 C563 810 574 834 590 845 L620 845 C636 834 647 810 649 784 Q605 799 561 784 Z" fill="url(#bs-porcelain)" opacity=".42" stroke="#a87f3f" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M589 844 L621 844 L618 855 L592 855 Z" fill="url(#bs-porcelain)" stroke="#a87f3f" stroke-width="3.5"/>
+  <path d="M580 824 Q605 812 630 824" stroke="#7a9cc4" stroke-width="2.8" fill="none" opacity=".85"/>
+  <g fill="#6d92bd" opacity=".9"><circle cx="588" cy="816" r="3.6"/><circle cx="605" cy="822" r="4"/><circle cx="622" cy="816" r="3.6"/></g>
+  <ellipse cx="605" cy="784" rx="44" ry="10.5" fill="none" stroke="#d9b36c" stroke-width="4.5"/>
+  <ellipse cx="605" cy="784" rx="35" ry="7.5" fill="none" stroke="#c9a86a" stroke-width="2.2"/>
+</g>
+
+<!-- Xiaoman's paws cradling the cup as it lifts to her mouth -->
+<g id="bs-rabbitPaws" opacity="0">
+  <ellipse class="bs-pawfur" cx="566" cy="826" rx="24" ry="17" fill="#fdfdfd" stroke="#d9c8ae" stroke-width="3.5" transform="rotate(-24 566 826)"/>
+  <ellipse class="bs-pawfur" cx="644" cy="826" rx="24" ry="17" fill="#fdfdfd" stroke="#d9c8ae" stroke-width="3.5" transform="rotate(24 644 826)"/>
+  <path d="M556 816 q6 6 5 13 M568 812 q6 7 5 14 M652 812 q-6 7 -5 14 M640 816 q-6 6 -5 13" stroke="#d9c8ae" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="562" cy="832" rx="8" ry="5.5" fill="#f6b8c4" opacity=".8"/><ellipse cx="648" cy="832" rx="8" ry="5.5" fill="#f6b8c4" opacity=".8"/>
+</g>
+
+<!-- Sunny paw holding gaiwan lid while pouring -->
+<g id="bs-paw" opacity="0"><circle cx="392" cy="700" r="30" fill="#fdf0d0" stroke="#e3c184" stroke-width="4"/>
+<circle cx="376" cy="676" r="10" fill="#fdf0d0" stroke="#e3c184" stroke-width="3"/><circle cx="398" cy="670" r="10" fill="#fdf0d0" stroke="#e3c184" stroke-width="3"/><circle cx="416" cy="682" r="10" fill="#fdf0d0" stroke="#e3c184" stroke-width="3"/></g>
+
+<g id="bs-fallLeaves"></g>
+<g id="bs-steam" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0">
+<path d="M318 712 Q306 676 322 646 Q334 622 326 598"/>
+<path d="M348 716 Q336 678 352 644 Q364 620 356 594"/>
+<path d="M376 712 Q366 680 380 652 Q390 630 384 608"/></g>
+<g id="bs-steamCup" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0">
+<path d="M592 768 Q584 742 594 722"/><path d="M618 768 Q610 744 620 724"/></g>
+
+</svg></div>
+  <div class="rain-score" style="margin-top:10px"><span>第 <b id="brewRound">1</b>/<b id="brewRoundsTotal">3</b> 泡</span><span>得分 <b id="brewScore">0</b></span><span>最佳 <b id="brewBest">0</b></span></div>
+  <div class="brew-track" id="brewTrack" hidden><div class="brew-zone" id="brewZone"></div><div class="brew-needle" id="brewNeedle"></div></div>
+  <div class="brew-labels" id="brewLabels" hidden><span>太淡</span><span>香气正好</span><span>苦涩</span></div>
+  <p id="brewFeedback" style="min-height:42px;font-weight:1000;color:#b45f43;margin:8px 0"></p>
+  <div class="brew-actions">
+  <button id="brewStart">投茶开泡</button>
+  <button id="brewHold" hidden>按住注水</button>
+  <button id="brewPour" hidden>出汤！</button>
+  <button id="brewSkip" hidden>跳过动画 ⏩</button>
+  <button id="brewClose" style="background:#d8c3a5;color:#5d402a">关闭</button>
+  </div>
+</div></div>
+<div class="modal" id="rainModal"><div class="modal-card">
+  <div class="big">🫧</div><h2>珍珠雨</h2>
+  <p>15 秒内点掉落的珍珠，普通珍珠 1 分，金珍珠 3 分。分数越高，奖励金币越多。</p>
+  <div class="rain-score"><span>得分 <b id="rainScore">0</b></span><span>剩余 <b id="rainTime">15</b> 秒</span><span>最佳 <b id="rainBest">0</b></span></div>
+  <div class="rain-area" id="rainArea"></div>
+  <button id="rainStart">开始接珍珠</button>
+  <button id="rainClose" style="background:#d8c3a5;color:#5d402a;margin-left:8px">关闭</button>
+</div></div>
+<div class="modal" id="privacyModal"><div class="modal-card" style="text-align:left;max-height:82vh;overflow:auto">
+  <h2 style="text-align:center">《Sunny 的奶茶小店》隐私政策</h2>
+  <p><b>运营主体：</b>Sunny 工作室<br><b>联系邮箱：</b>sunny-7006@muse.ai<br><b>生效日期：</b>2026年12月8日<br><b>版本：</b>0.1.2</p>
+  <p><b>1. 信息处理概要</b><br>本游戏为离线单机游戏，不需要注册或登录游戏账号，没有广告、内购或联网功能。开发者不主动收集姓名、手机号、邮箱、身份证件、位置、通讯录、相册等个人信息。</p>
+  <p><b>2. 本地存档</b><br>游戏进度、解锁内容、任务、熟客好感和设置保存在你的设备本地，不会上传给开发者。卸载游戏、清除应用数据或更换设备后，本地存档可能丢失。你可以通过卸载游戏或清除应用数据删除本地存档。</p>
+  <p><b>3. 设备权限与第三方服务</b><br>当前 Android 版本不申请 Android 权限，不接入广告、统计、推送、支付等第三方 SDK。若通过 TapTap 免安装等方式游玩，平台账号登录及平台服务产生的信息由 TapTap 按其隐私政策处理，不由本游戏收集。</p>
+  <p><b>4. 未成年人保护</b><br>本游戏不收集未成年人个人信息，无广告和内购。建议未成年人在监护人指导下合理安排游戏时间，并遵守 TapTap 平台的未成年人保护规则。</p>
+  <p><b>5. 政策更新</b><br>如后续版本新增联网、账号、广告、内购或数据收集功能，我们会修订本政策，并在游戏内或商店页面提示。</p>
+  <p><b>6. 联系我们</b><br>如对本政策有疑问，请发送邮件至 sunny-7006@muse.ai。</p>
+  <div style="text-align:center"><button id="privacyClose">关闭</button></div>
+</div></div>
+<div class="modal" id="modal"><div class="modal-card">
+  <div class="big" id="modalIcon">🌙</div><h2 id="modalTitle"></h2><p id="modalText"></p>
+  <button id="modalBtn">收下</button>
+</div></div>
+
+<script>
+'use strict';
+const DRINKS=[
+ {name:'珍珠奶茶',price:12,unlock:0,color:'#e8b470',desc:'经典款，珍珠管够'},
+ {name:'草莓云朵',price:18,unlock:5000,color:'#ffa5b4',desc:'粉粉的，拍照好看'},
+ {name:'抹茶 Sunny',price:26,unlock:25000,color:'#9ccd91',desc:'店长同款配色'},
+ {name:'芒果星冰乐',price:42,unlock:100000,color:'#ffc94d',desc:'夏天的人气王'},
+ {name:'蓝莓银河',price:68,unlock:400000,color:'#8f7bd8',desc:'杯子里有星星'},
+ {name:'黄金太阳茶',price:120,unlock:2000000,color:'#ff9f2e',desc:'Sunny 的招牌之作'}
+];
+const UPGRADES={
+ pot:{name:'升级茶壶',icon:'壶',bg:'#ffd678',base:120,grow:1.9,desc:()=>`每杯收入 +17%，自动收入 +5%/级`},
+ helper:{name:'雇小伙伴',icon:'友',bg:'#bee2ff',base:900,grow:1.9,desc:()=>`每位伙伴基础自动收入 11/秒`},
+ decor:{name:'装修小店',icon:'店',bg:'#ffbec8',base:6500,grow:1.9,desc:()=>`自动收入 +5%/级，小费和每杯收入提高`},
+ training:{name:'店长培训',icon:'训',bg:'#d9c8ff',base:9000,grow:2.0,desc:()=>`暴击概率和暴击倍率提高`},
+ seats:{name:'增加座位',icon:'座',bg:'#bfe8d8',base:14000,grow:1.9,desc:()=>`自动收入 +7%/级，订单奖励和离线收益提高`},
+ marketing:{name:'探店推广',icon:'广',bg:'#ffd1a8',base:22000,grow:1.9,desc:()=>`黄金客人和随机事件更常来`}
+};
+const TOPPINGS=['珍珠','椰果','布丁','奶盖'];
+const WEATHERS=[
+ {name:'晴天',icon:'☀️',desc:'草莓云朵、芒果星冰乐 +40%',drinks:[1,3],mult:1.4,auto:1},
+ {name:'雨天',icon:'🌧️',desc:'珍珠奶茶、抹茶 Sunny +40%，自动收入 +20%',drinks:[0,2],mult:1.4,auto:1.2},
+ {name:'炎热',icon:'🥵',desc:'芒果星冰乐、蓝莓银河 +60%',drinks:[3,4],mult:1.6,auto:1},
+ {name:'夜晚',icon:'🌙',desc:'蓝莓银河、黄金太阳茶 +50%',drinks:[4,5],mult:1.5,auto:1}
+];
+const TEAS=[
+ {name:'蜜兰香',icon:'🍯',unlock:0,desc:'蜜甜兰香，W 的口粮茶',bonus:'点击收入 +10%'},
+ {name:'鸭屎香',icon:'🌼',unlock:5000,desc:'银花香高扬，名字土香气雅',bonus:'订单奖励 +20%'},
+ {name:'芝兰香',icon:'🌿',unlock:30000,desc:'兰韵清雅，喉韵清凉',bonus:'自动收入 +15%'},
+ {name:'黄枝香',icon:'🌸',unlock:150000,desc:'栀子花香，明亮直接',bonus:'暴击概率 +5%'},
+ {name:'杏仁香',icon:'🌰',unlock:600000,desc:'杏仁坚果香，辨识度强',bonus:'离线收益提高'},
+ {name:'通天香',icon:'☁️',unlock:2000000,desc:'香气冲天，单丛高香代表',bonus:'所有收入 +15%'}
+];
+const REGULARS=[
+ {face:'🧓',name:'林伯',tea:0,clue:'想喝点蜜甜顺口的，年纪大了，不爱太刺激。',stories:['林伯说，他年轻时在潮州喝过一泡蜜兰香，记了几十年。','林伯把茶杯转了转：“好茶不怕慢，就怕没人陪。”','林伯成了茶室的固定座位，还教 Sunny 闻盖香。']},
+ {face:'🐰',name:'小满',tea:1,clue:'听说有种茶名字很怪，香气却像金银花，想试试。',stories:['小满拍下盖碗：“名字越土，香气越雅，太有反差了。”','小满带朋友来打卡，说这是她的新秘密基地。','小满开始学着分辨香型，不再只喝奶茶了。']},
+ {face:'🦊',name:'阿青',tea:2,clue:'今天想安静一点，喝清雅悠长的兰香。',stories:['阿青写诗时总来坐窗边，说茶香能让句子慢下来。','阿青送给小店一幅手写字：清风徐来。','阿青的新诗里，出现了 Sunny 的盖碗。']},
+ {face:'🐱',name:'梅姐',tea:3,clue:'喜欢明亮直接的花香，最好一闻就精神。',stories:['梅姐说栀子花香像夏天的傍晚，热闹又温柔。','梅姐把茶室介绍给同事，午休时组团来喝。','梅姐预订了节气茶会，要带妈妈一起来。']},
+ {face:'🐻',name:'老周',tea:4,clue:'不爱花香太冲，想要坚果一样的醇厚香气。',stories:['老周说好茶和老朋友一样，不用天天见，见了就舒服。','老周带来自己收藏的茶杯，只在小店用。','老周开始教新客人怎么拿盖碗不烫手。']},
+ {face:'🕊️',name:'云朵',tea:5,clue:'想喝香气最张扬的，最好一开盖满屋都是香。',stories:['云朵说香气冲天的时候，烦恼好像也被冲散了。','云朵把茶室画进速写本，Sunny 占了整整一页。','云朵成了小店的兼职画师，菜单都是她画的。']}
+];
+const CUSTOMERS=[['🐰','小兔子'],['🐱','小猫'],['🐶','小狗'],['🐼','熊猫'],['🦊','小狐狸'],['🐻','小熊'],['🐸','小青蛙'],['🦉','猫头鹰']];
+const RANKS=['路边小摊','温馨小店','人气奶茶店','网红打卡店','Sunny 旗舰店','奶茶王国'];
+const TASKS=[
+ {id:'click50',icon:'👆',name:'手速初练',desc:'点击做奶茶 50 次',metric:()=>s.clicks,target:50,reward:300},
+ {id:'click300',icon:'🔥',name:'摇茶高手',desc:'点击做奶茶 300 次',metric:()=>s.clicks,target:300,reward:2500},
+ {id:'order10',icon:'🧾',name:'订单达人',desc:'完成 10 个客人订单',metric:()=>s.orders,target:10,reward:1200},
+ {id:'order50',icon:'⭐',name:'口碑小店',desc:'完成 50 个客人订单',metric:()=>s.orders,target:50,reward:12000},
+ {id:'helper5',icon:'👥',name:'小小团队',desc:'雇佣 5 位小伙伴',metric:()=>s.helper,target:5,reward:5000},
+ {id:'total50k',icon:'💰',name:'第一桶金',desc:'累计赚到 ¥50,000',metric:()=>s.total,target:50000,reward:8000},
+ {id:'drink4',icon:'🍹',name:'菜单扩张',desc:'解锁 4 种奶茶',metric:()=>DRINKS.filter(d=>(s.runTotal||0)>=d.unlock).length,target:4,reward:10000},
+ {id:'level10',icon:'🏆',name:'小有名气',desc:'小店达到 10 级',metric:()=>level(),target:10,reward:20000}
+];
+const GUIDE=[
+ {icon:'🍵',title:'接待第一位茶客',desc:'看口味线索选香型，再用盖碗把握出汤时机',metric:()=>s.teaGuests||0,target:1,reward:80},
+ {icon:'🧋',title:'亲手做 10 杯奶茶',desc:'点大按钮营业，完成客人的奶茶订单',metric:()=>s.clicks||0,target:10,reward:80},
+ {icon:'🫖',title:'升级一次茶壶',desc:'去升级页提升每杯奶茶的收入',metric:()=>s.pot||0,target:1,reward:100},
+ {icon:'🐰',title:'雇第一位小伙伴',desc:'伙伴会自动营业，离线也能赚钱',metric:()=>s.helper||0,target:1,reward:150},
+ {icon:'♥',title:'接待 3 位茶客',desc:'记住熟客偏好，好感会解锁他们的故事',metric:()=>s.teaGuests||0,target:3,reward:200},
+ {icon:'🌼',title:'解锁鸭屎香',desc:'本轮累计收入达到 ¥5,000 后，去茶室切换主泡',metric:()=>s.runTotal||0,target:5000,reward:200},
+ {icon:'⭐',title:'完成 5 个奶茶订单',desc:'奶茶吸引大众，单丛留住熟客',metric:()=>s.orders||0,target:5,reward:300}
+];
+// 装修摆件收藏：一次性金币消耗口，按顺序收藏；每件全收入 +0.5%，集齐封顶 +6%，不做数值滚雪球
+const DECOR_ITEMS=[
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='22' cy='16' r='8' fill='#a8d08d'/><circle cx='38' cy='12' r='9' fill='#8fbf6f'/><circle cx='46' cy='20' r='7' fill='#a8d08d'/><path d='M32 38 C32 30 30 26 26 21 M32 34 C36 28 40 24 44 22' stroke='#6b4a26'/><path d='M16 40 h32 l-4 14 a3 3 0 0 1-3 2 H23 a3 3 0 0 1-3-2 Z' fill='#d98e5f'/><path d='M14 40 h36'/></svg>`,name:'小盆栽',price:3000,desc:'放在茶盘边，绿意盎然'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M24 10 c-2 3 2 4 0 7 M36 10 c-2 3 2 4 0 7' stroke='#c9a15c'/><path d='M14 24 h36 c0 12-7 20-18 20 S14 36 14 24 Z' fill='#fffdf5'/><ellipse cx='32' cy='24' rx='18' ry='3.5' fill='#e8b64c'/><path d='M24 48 h16 M16 54 h32' /></svg>`,name:'白瓷品茗杯',price:8000,desc:'素净白瓷，衬得汤色更透亮'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='32' cy='12' r='3.5' fill='#e8b64c'/><path d='M18 22 a15 8 0 0 1 28 0 Z' fill='#f6e3ba'/><path d='M14 26 h36 c-1 11-8 17-18 17 S15 37 14 26 Z' fill='#fffdf5'/><path d='M14 26 h36' stroke='#c96f4a'/><path d='M18 50 h28 M22 50 c2 4 18 4 20 0' /></svg>`,name:'盖碗三才杯套装',price:20000,desc:'盖为天、碗为人、托为地，出汤更稳'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M8 30 h48 l-3 18 a4 4 0 0 1-4 3 H15 a4 4 0 0 1-4-3 Z' fill='#d9b06c'/><path d='M8 30 h48 M15 38 h34 M16 44 h32' stroke='#a87c3f'/><path d='M18 30 c0-5 3-8 7-8 s7 3 7 8 Z' fill='#fffdf5'/><ellipse cx='25' cy='25' rx='5' ry='1.8' fill='#e8b64c'/><path d='M40 30 c0-4 2.5-6 6-6 s6 2 6 6 Z' fill='#f6e3ba'/></svg>`,name:'竹制茶盘',price:50000,desc:'老竹盘面，茶水落上去有清响'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M32 4 v6 M20 10 h24' /><rect x='20' y='10' width='24' height='40' rx='2' fill='#fff8e6'/><text x='32' y='28' text-anchor='middle' font-size='13' fill='#5b3a1a' stroke='none' font-family='serif' font-weight='bold'>清风</text><text x='32' y='43' text-anchor='middle' font-size='13' fill='#5b3a1a' stroke='none' font-family='serif' font-weight='bold'>徐来</text><path d='M16 54 h32' stroke='#a87c3f' stroke-width='4'/></svg>`,name:'手写字「清风徐来」',price:120000,desc:'阿青送的那幅，挂在茶室窗边'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x='8' y='12' width='48' height='36' rx='2' fill='#fdf6e0'/><circle cx='46' cy='20' r='4' fill='#e8b64c' stroke='none'/><path d='M10 44 L24 24 L32 34 L40 22 L54 44 Z' fill='#a8c69a'/><path d='M10 44 L24 24 L32 34' stroke='#5f7d4f'/><path d='M14 50 h36 M32 48 v6'/></svg>`,name:'凤凰山水字画',price:300000,desc:'单丛的山，挂在店里像一扇窗'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M14 34 L6 26 c-1 6 2 10 7 12' fill='#b06a4a'/><path d='M50 30 c7-2 9 8 2 12' /><ellipse cx='32' cy='38' rx='19' ry='15' fill='#c07a52'/><path d='M22 26 a12 6 0 0 1 20 0 Z' fill='#a55f3d'/><circle cx='32' cy='20' r='3' fill='#8a4a2d'/><path d='M20 52 h24'/></svg>`,name:'紫砂壶',price:700000,desc:'壶身温润，越养越有光'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M26 22 c0-4 2-6 6-6 s6 2 6 6' fill='#fffdf5'/><ellipse cx='32' cy='19' rx='4.5' ry='1.6' fill='#e8b64c'/><rect x='8' y='26' width='48' height='8' rx='3' fill='#a9743f'/><path d='M14 30 c8-2 12 2 20 0 M38 30 c6-1.5 9 1.5 14 0' stroke='#7d5226'/><path d='M15 34 v20 M49 34 v20 M15 46 h34'/></svg>`,name:'老枞木茶桌',price:1500000,desc:'整块老木，茶客都爱围着它坐'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M8 12 l14-4 v42 l-14 4 Z' fill='#f6e3ba'/><path d='M22 8 h20 v42 H22 Z' fill='#fff8e6'/><path d='M42 8 l14 4 v42 l-14-4 Z' fill='#f6e3ba'/><path d='M11 42 l6-12 3 6 M26 42 l7-16 6 10 M45 42 l5-10 4 6' stroke='#5f7d4f'/><circle cx='35' cy='17' r='3' fill='#e8b64c' stroke='none'/></svg>`,name:'山水屏风',price:3000000,desc:'隔出一角安静，喝茶的人更愿意久坐'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x='12' y='8' width='40' height='46' fill='#f3e2c2'/><path d='M12 24 h40 M12 40 h40 M32 8 v16 M24 24 v16 M40 40 v14'/><path d='M19 14 h6 l-1 8 h-4 Z' fill='#7fa8a0'/><circle cx='42' cy='17' r='4.5' fill='#c07a52'/><path d='M14 36 c1-5 7-5 8 0 Z' fill='#fffdf5'/><path d='M33 36 h10 M38 29 v7' stroke='#a87c3f'/><path d='M17 50 c0-5 3-7 6-7 s6 2 6 7 Z' fill='#b06a4a'/><rect x='44' y='45' width='5' height='7' fill='#8fbf6f'/></svg>`,name:'博古架',price:6000000,desc:'摆满历代茶具，进门先看它'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='30' cy='20' r='11' fill='#cfc4ae'/><circle cx='21' cy='13' r='3.5' fill='#bfb299'/><circle cx='39' cy='13' r='3.5' fill='#bfb299'/><circle cx='19' cy='22' r='3.5' fill='#bfb299'/><circle cx='41' cy='22' r='3.5' fill='#bfb299'/><circle cx='26' cy='19' r='1.6' fill='#5b4a33' stroke='none'/><circle cx='34' cy='19' r='1.6' fill='#5b4a33' stroke='none'/><path d='M26 26 q4 3 8 0'/><path d='M20 30 c-3 8-2 14 2 18 h16 c4-4 5-10 2-18'/><circle cx='46' cy='44' r='6' fill='#bfb299'/><path d='M14 52 h38 M18 57 h30'/></svg>`,name:'镇店石狮',price:12000000,desc:'守在门口，小店有了老字号的气派'},
+ {icon:`<svg viewBox='0 0 64 64' width='52' height='52' fill='none' stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d='M18 6 v8 M46 6 v8'/><circle cx='18' cy='6' r='2.5' fill='#e8b64c'/><circle cx='46' cy='6' r='2.5' fill='#e8b64c'/><rect x='8' y='14' width='48' height='30' rx='4' fill='#8a4a2d'/><rect x='12' y='18' width='40' height='22' rx='3' stroke='#e8b64c'/><text x='32' y='34' text-anchor='middle' font-size='12' fill='#ffd873' stroke='none' font-family='serif' font-weight='bold'>Sunny</text><path d='M20 50 h24' stroke='#c9a15c'/></svg>`,name:'Sunny 金招牌',price:25000000,desc:'金字招牌挂上门头，整条街都看得见'}
+];
+const DEFAULTS={v:6,guide:0,tea:0,brewReadyAt:0,bestBrew:0,brews:0,guest:0,guestTea:0,guestOptions:[0,1,2],guestChoice:-1,guestReadyAt:0,teaGuests:0,affinity:[0,0,0,0,0,0],runTotal:0,stars:0,branches:0,topping:0,orderTopping:0,orderPerfect:0,rainReadyAt:0,bestRain:0,coins:30,total:0,clicks:0,pot:0,helper:0,decor:0,training:0,seats:0,marketing:0,drink:0,sound:true,vibrate:true,last:Date.now(),orders:0,orderDrink:0,orderNeed:3,orderProgress:0,customer:0,reputation:0,sold:[0,0,0,0,0,0],claimed:{},dailyDate:'',dailyClaimed:false,dailyPotDate:'',dailyPotDone:false,dailyPots:0,leafGrade:0,leafStock:[0,0],leafBought:0,decorItems:[],maxSeenTime:0};
+let s=load(), tab='shop', combo=0, comboTimer=0, feverUntil=0, rushUntil=0, audio=null, goldenTimer=null;
+function load(){
+  try{
+    const x=JSON.parse(localStorage.getItem('sunny-tea-shop'));
+    if(x&&(x.v===1||x.v===2||x.v===3||x.v===4||x.v===5||x.v===6)){
+      const merged={...DEFAULTS,...x,v:6};merged.affinity=[...(x.affinity||DEFAULTS.affinity)];merged.guestOptions=[...(x.guestOptions||DEFAULTS.guestOptions)]; if(!x.runTotal)merged.runTotal=x.total||0;
+      merged.sold=Array.isArray(x.sold)?[...x.sold,...DEFAULTS.sold].slice(0,6):[...DEFAULTS.sold];
+      merged.claimed=x.claimed||{};merged.leafStock=Array.isArray(x.leafStock)?[Math.max(0,x.leafStock[0]|0),Math.max(0,x.leafStock[1]|0)]:[0,0];merged.leafGrade=[0,1,2].includes(x.leafGrade)?x.leafGrade:0;merged.decorItems=Array.isArray(x.decorItems)?[...new Set(x.decorItems.filter(i=>Number.isInteger(i)&&i>=0&&i<DECOR_ITEMS.length))]:[];merged.maxSeenTime=Math.max(0,+x.maxSeenTime||0,+x.last||0);
+      return merged;
+    }
+  }catch(e){}
+  return {...DEFAULTS,sold:[...DEFAULTS.sold],claimed:{},decorItems:[]};
+}
+function save(){const now=Date.now();if(now>=(s.maxSeenTime||0)){s.maxSeenTime=now;s.last=now;}else{s.last=s.maxSeenTime;}try{localStorage.setItem('sunny-tea-shop',JSON.stringify(s));}catch(e){}}
+const $=id=>document.getElementById(id);
+const timeRolledBack=()=>Date.now()<(s.maxSeenTime||0)-60000;
+const fmt=n=>Math.floor(n).toLocaleString('zh-CN');
+const drink=()=>DRINKS[s.drink];
+const unlocked=i=>(s.runTotal||0)>=DRINKS[i].unlock;
+const fever=()=>Date.now()<feverUntil;
+const rush=()=>Date.now()<rushUntil;
+const multiplier=()=> (fever()?2:1)*(rush()?2:1);
+const prestigeMult=()=>1+(s.stars||0)*.05;
+const weather=()=>WEATHERS[Math.floor(Date.now()/90000)%WEATHERS.length];
+const weatherLeft=()=>90-Math.floor(Date.now()/1000)%90;
+const weatherDrinkMult=()=>weather().drinks.includes(s.drink)?weather().mult:1;
+const partnerClickMult=()=>s.helper>=5?1.15:1;
+const partnerAutoMult=()=>s.helper>=12?1.2:1;
+const teaUnlocked=i=>(s.runTotal||0)>=TEAS[i].unlock;
+const teaClickMult=()=>s.tea===0?1.1:s.tea===5?1.15:1;
+const teaAutoMult=()=>s.tea===2?1.15:s.tea===5?1.15:1;
+const teaOrderMult=()=>s.tea===1?1.2:s.tea===5?1.15:1;
+function earn(amount){s.coins+=amount;s.total+=amount;s.runTotal=(s.runTotal||0)+amount;}
+const decorCollectionMult=()=>1+Math.min(DECOR_ITEMS.length,(s.decorItems||[]).length)*.005;
+const clickValue=()=>drink().price*(1+s.pot*.17)*(1+s.decor*.05)*multiplier()*prestigeMult()*weatherDrinkMult()*partnerClickMult()*teaClickMult()*decorCollectionMult();
+const perSec=()=>s.helper*11*(1+s.pot*.05)*(1+s.seats*.07)*(1+s.decor*.05)*multiplier()*prestigeMult()*weather().auto*partnerAutoMult()*teaAutoMult()*decorCollectionMult();
+/* 基础收入：排除热潮/探店/天气临时倍率，供每日奖励与进茶定价使用，避免雪崩与价格跳变 */
+const baseClickValue=()=>drink().price*(1+s.pot*.17)*(1+s.decor*.05)*prestigeMult()*partnerClickMult()*teaClickMult()*decorCollectionMult();
+const basePerSec=()=>s.helper*11*(1+s.pot*.05)*(1+s.seats*.07)*(1+s.decor*.05)*prestigeMult()*partnerAutoMult()*teaAutoMult()*decorCollectionMult();
+const cappedDaily=(fixed,scaled)=>Math.ceil(Math.min(Math.max(fixed,scaled),Math.max(fixed,(s.total||0)*.15)));
+const dailyRewardAmount=()=>cappedDaily(300+level()*120+s.decor*150,basePerSec()*180);
+const cost=k=>Math.ceil(UPGRADES[k].base*Math.pow(UPGRADES[k].grow,s[k]));
+const level=()=>Math.min(50,1+Math.floor(Math.sqrt(s.total/20000)));
+const rank=()=>RANKS[Math.min(RANKS.length-1,Math.floor(s.decor/2))];
+const orderReward=()=>Math.ceil(s.orderNeed*Math.max(DRINKS[s.orderDrink].price,drink().price*.7)*(1.25+s.seats*.3+s.marketing*.16)*(1+(s.orderPerfect||0)*.15)*prestigeMult()*teaOrderMult());
+// 每日一壶：当日推荐香型按日期轮换，只推荐已解锁香型（轮到未解锁则顺延）
+const todayStr=(d=new Date())=>d.toDateString();
+const dailyPotDayNumber=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+function dailyPotTeaFor(dayNum,isUnlocked){
+  const start=((dayNum%TEAS.length)+TEAS.length)%TEAS.length;
+  for(let k=0;k<TEAS.length;k++){const i=(start+k)%TEAS.length;if(isUnlocked(i))return i;}
+  return 0;
+}
+const dailyPotTea=()=>dailyPotTeaFor(dailyPotDayNumber(),i=>teaUnlocked(i));
+const dailyPotDoneToday=()=>s.dailyPotDate===todayStr()&&!!s.dailyPotDone;
+const DAILY_POT_REP=3;
+const dailyPotReward=()=>cappedDaily(250+level()*100+s.decor*100,basePerSec()*120);
+function claimDailyPot(teaIndex){
+  if(timeRolledBack()||dailyPotDoneToday()||teaIndex!==dailyPotTea())return null;
+  if(s.dailyPotDate&&todayStr()<s.dailyPotDate)return null;
+  const coins=dailyPotReward();
+  s.dailyPotDate=todayStr();s.dailyPotDone=true;s.dailyPots=(s.dailyPots||0)+1;
+  earn(coins);s.reputation+=DAILY_POT_REP;
+  return {coins,rep:DAILY_POT_REP,tea:teaIndex};
+}
+// 进茶：消耗型茶青库存，金币长期消耗口。0=免费口粮茶，1=高山茶青，2=头采茶青
+const LEAF_GRADES=[
+ {name:'口粮茶',icon:'🍃',mult:1,sat:0,desc:'店里常备，免费管够'},
+ {name:'高山茶青',icon:'⛰️',mult:1.3,sat:6,desc:'高山云雾，香气更扬'},
+ {name:'头采茶青',icon:'🌱',mult:1.7,sat:12,desc:'头春头采，量少价高'}
+];
+const leafPrice=g=>g===0?0:Math.ceil((60+level()*30+baseClickValue()*2+basePerSec()*3)*1.5*(g===2?6:1));
+const leafStockOf=g=>g===0?Infinity:Math.max(0,(s.leafStock||[0,0])[g-1]|0);
+const leafGradeNow=()=>{const g=s.leafGrade||0;return g>0&&leafStockOf(g)>0?g:0;};
+function buyLeaf(g,n){
+  if(g!==1&&g!==2)return false;
+  const total=leafPrice(g)*n;
+  if(s.coins<total){toast('金币不够进这批茶了');return false;}
+  s.coins-=total;
+  if(!Array.isArray(s.leafStock))s.leafStock=[0,0];
+  s.leafStock[g-1]=(s.leafStock[g-1]|0)+n;s.leafBought=(s.leafBought||0)+n;
+  if(!s.leafGrade)s.leafGrade=g;
+  save();renderAll();toast(`进了 ${n} 份${LEAF_GRADES[g].name}，花了 ¥${fmt(total)}`);sfx('buy');buzz(25);
+  return true;
+}
+function buyDecorItem(i){
+  const item=DECOR_ITEMS[i];if(!item)return false;
+  if(!Array.isArray(s.decorItems))s.decorItems=[];
+  if(s.decorItems.includes(i)){toast('这件摆件已经在店里了');return false;}
+  if(i>0&&!s.decorItems.includes(i-1)){toast('先收藏上一件摆件');return false;}
+  if(s.coins<item.price){toast('金币还不够收藏这件摆件');return false;}
+  s.coins-=item.price;s.decorItems.push(i);
+  save();renderAll();toast(`${item.name} 进店了，全收入 +0.5%`);sfx('buy');buzz(30);
+  return true;
+}
+function consumeLeaf(){
+  const g=leafGradeNow();
+  if(g>0)s.leafStock[g-1]=Math.max(0,(s.leafStock[g-1]|0)-1);
+  return g;
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2000);}
+function modal(icon,title,text,btn='收下'){ $('modalIcon').textContent=icon;$('modalTitle').textContent=title;$('modalText').innerHTML=text;$('modalBtn').textContent=btn;$('modal').classList.add('show'); }
+$('modalBtn').onclick=()=>$('modal').classList.remove('show');
+/* 音效：WebAudio 实时合成，无外部音频文件；音量克制 + 同类限流防连点叠音 */
+let audioMaster=null,noiseBuf=null;const sfxLast={};
+function audioCtx(){audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+  if(!audioMaster){audioMaster=audio.createGain();audioMaster.gain.value=.8;
+    const comp=audio.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=8;
+    audioMaster.connect(comp).connect(audio.destination);}
+  if(!noiseBuf){noiseBuf=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  return audio;}
+function tone(f,{type='sine',dur=.15,delay=0,vol=.04,slide=0}={}){const a=audio,t0=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t0+dur);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
+  o.connect(g).connect(audioMaster);o.start(t0);o.stop(t0+dur+.03);}
+function noiseHit({dur=.1,delay=0,vol=.03,type='bandpass',freq=900,slide=0,q=1}={}){const a=audio,t0=a.currentTime+delay,src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();
+  src.buffer=noiseBuf;src.loop=true;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(freq,t0);
+  if(slide)fl.frequency.exponentialRampToValueAtTime(Math.max(40,slide),t0+dur);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
+  src.connect(fl).connect(g).connect(audioMaster);src.start(t0,Math.random()*.5);src.stop(t0+dur+.03);}
+function coin(delay=0,vol=.035){tone(1975,{type:'triangle',dur:.09,delay,vol});tone(2637,{type:'triangle',dur:.16,delay:delay+.045,vol:vol*.85});}
+function porcelain(base=2637,vol=.03,delay=0){tone(base,{dur:.38,delay,vol});tone(base*1.5,{dur:.22,delay,vol:vol*.45});tone(base*2.76,{dur:.1,delay,vol:vol*.18});}
+function sfx(name){if(!s.sound)return;
+  const gap={tap:50,ui:45,select:45,pearl:40,pearlGold:40}[name]||90,now=performance.now();
+  if(now-(sfxLast[name]||0)<gap)return;sfxLast[name]=now;
+  try{audioCtx();const r=.94+Math.random()*.12;switch(name){
+    case 'tap': /* 咕嘟水声：滤波噪声 + 音高下滑的气泡 */
+      noiseHit({dur:.09,vol:.028,freq:1100*r,slide:420,q:1.4});tone(540*r,{dur:.09,vol:.032,slide:230});break;
+    case 'tip': noiseHit({dur:.08,vol:.022,freq:1000*r,slide:450,q:1.4});tone(500*r,{dur:.08,vol:.026,slide:240});coin(.05,.03);break;
+    case 'crit': noiseHit({dur:.1,vol:.03,freq:1300,slide:500,q:1.4});tone(620,{dur:.1,vol:.034,slide:260});coin(.04,.042);coin(.13,.034);break;
+    case 'order': [523,659,784,1047].forEach((f,i)=>tone(f,{type:'triangle',dur:.22,delay:i*.07,vol:.04}));break;
+    case 'pourStart': /* 注水 + 盖碗轻碰 */
+      noiseHit({dur:.45,vol:.02,type:'lowpass',freq:1600,slide:700});porcelain(2349,.022,.05);break;
+    case 'pour': porcelain(2637,.032);noiseHit({dur:.22,vol:.014,type:'lowpass',freq:2200,slide:900});break;
+    case 'pourPerfect': porcelain(3136,.036);noiseHit({dur:.5,vol:.024,type:'bandpass',freq:900,slide:2400,q:.8});tone(1568,{dur:.4,delay:.08,vol:.026});break;
+    case 'pourBad': porcelain(1568,.024);tone(392,{dur:.18,vol:.02,slide:330});break;
+    case 'buy': /* 金币哗啦 */
+      for(let i=0;i<5;i++)coin(i*.035,.026+Math.random()*.012);
+      noiseHit({dur:.22,vol:.012,type:'highpass',freq:6000});break;
+    case 'bell': /* 小铃铛：基音 + 泛音长衰减 */
+      tone(1568,{dur:.65,vol:.04});tone(2349,{dur:.45,vol:.02});tone(2093,{dur:.55,delay:.14,vol:.03});tone(3136,{dur:.35,delay:.14,vol:.014});break;
+    case 'golden': [1319,1760,2637].forEach((f,i)=>tone(f,{type:'triangle',dur:.3,delay:i*.06,vol:.036}));
+      noiseHit({dur:.35,delay:.05,vol:.01,type:'highpass',freq:8000});break;
+    case 'goldenClaim': [784,1047,1319,1568,2093].forEach((f,i)=>tone(f,{type:'triangle',dur:.28,delay:i*.06,vol:.04}));coin(.3,.04);break;
+    case 'fanfare': [523,659,784,1047,1319].forEach((f,i)=>tone(f,{type:'triangle',dur:.3,delay:i*.08,vol:.042}));break;
+    case 'pearl': tone(880*r,{type:'triangle',dur:.1,vol:.03,slide:1320*r});break;
+    case 'pearlGold': tone(1319,{type:'triangle',dur:.14,vol:.036,slide:1975});coin(.05,.028);break;
+    case 'select': porcelain(2093,.02);break;
+    case 'ui': tone(740,{type:'triangle',dur:.045,vol:.018,slide:620});noiseHit({dur:.03,vol:.008,freq:2400,q:2});break;
+    default: tone(660,{dur:.12,vol:.035});
+  }}catch(e){}}
+function beep(f=660,dur=.14){sfx('ui');}
+function buzz(ms=18){if(s.vibrate&&navigator.vibrate)navigator.vibrate(ms);}
+function newOrder(first=false){
+  const available=DRINKS.map((d,i)=>i).filter(unlocked);
+  const others=available.filter(i=>i!==s.drink);
+  s.orderDrink=(Math.random()<.7||!others.length)?s.drink:others[Math.floor(Math.random()*others.length)];
+  s.orderNeed=2+Math.floor(Math.random()*4);
+  s.orderProgress=0;s.orderPerfect=0;s.orderTopping=Math.floor(Math.random()*TOPPINGS.length);
+  s.customer=Math.floor(Math.random()*CUSTOMERS.length);
+  if(!first)renderOrder();
+}
+function renderOrder(){
+  const [face,name]=CUSTOMERS[s.customer]||CUSTOMERS[0];
+  $('customerAvatar').textContent=face;
+  $('orderTitle').textContent=`${name}想喝 ${DRINKS[s.orderDrink].name} + ${TOPPINGS[s.orderTopping||0]}`;
+  $('orderSub').textContent=s.drink===s.orderDrink&&s.topping===s.orderTopping?'搭配正确，完美制作有额外奖励':s.drink===s.orderDrink?'奶茶对了，再选对配料':'先切换到这款奶茶和配料';
+  $('orderProgress').style.width=Math.min(100,s.orderProgress/s.orderNeed*100)+'%';
+  $('orderReward').textContent='¥'+fmt(orderReward());
+  $('toppingBox').innerHTML=TOPPINGS.map((t,i)=>`<button class="topping ${i===s.topping?'sel':''}" data-topping="${i}">${t}</button>`).join('');
+  document.querySelectorAll('[data-topping]').forEach(b=>b.onclick=()=>{s.topping=+b.dataset.topping;save();renderOrder();renderStats();sfx('select');});
+  const sw=$('orderSwitch');
+  if(sw){const matched=s.drink===s.orderDrink&&s.topping===(s.orderTopping||0);
+    sw.disabled=matched;sw.textContent=matched?'已搭配 ✓':'一键搭配';
+    sw.onclick=()=>{s.drink=s.orderDrink;s.topping=s.orderTopping||0;save();renderAll();toast('已切换到 '+DRINKS[s.orderDrink].name+' + '+TOPPINGS[s.topping]);sfx('select');};}
+}
+function newGuest(){
+  const pool=REGULARS.map((r,i)=>i).filter(i=>teaUnlocked(REGULARS[i].tea));
+  let choices=pool.length>1?pool.filter(i=>i!==s.guest):pool;
+  const next=choices[Math.floor(Math.random()*choices.length)];
+  s.guest=next;s.guestTea=REGULARS[next].tea;s.guestChoice=-1;
+  const unlockedTeas=TEAS.map((t,i)=>i).filter(i=>teaUnlocked(i)&&i!==s.guestTea).sort(()=>Math.random()-.5);
+  const lockedTeas=TEAS.map((t,i)=>i).filter(i=>!teaUnlocked(i)).sort(()=>Math.random()-.5);
+  const others=[...unlockedTeas,...lockedTeas].slice(0,2);
+  s.guestOptions=[s.guestTea,...others].sort(()=>Math.random()-.5);
+}
+function ensureGuest(){
+  if(!Array.isArray(s.affinity)||s.affinity.length<REGULARS.length)s.affinity=REGULARS.map((r,i)=>(s.affinity&&s.affinity[i])||0);
+  if(!Array.isArray(s.guestOptions)||s.guestOptions.length!==3||s.guestTea===undefined||!teaUnlocked(s.guestTea)||!s.guestOptions.includes(s.guestTea))newGuest();
+  if(s.guestChoice>=0&&!teaUnlocked(s.guestChoice))s.guestChoice=-1;
+}
+function renderGuest(){
+  ensureGuest();
+  const r=REGULARS[s.guest],aff=s.affinity[s.guest]||0;
+  const left=Math.max(0,Math.ceil(((s.guestReadyAt||0)-Date.now())/1000));
+  const hearts='♥'.repeat(Math.min(5,Math.floor(aff/3)))+'♡'.repeat(Math.max(0,5-Math.floor(aff/3)));
+  $('guestCard').innerHTML=left>0
+    ?`<div class="guest-head"><div class="avatar">${r.face}</div><div><b>茶客正在路上</b><small>下一位熟客 ${left} 秒后到店。先做奶茶，或者去茶室看看香型。</small></div><span class="hearts">${hearts}</span></div>`
+    :`<div class="guest-head"><div class="avatar">${r.face}</div><div><b>${r.name} 来喝茶了</b><small>“${r.clue}”<br>选对香型，再用盖碗把握出汤时机。</small></div><span class="hearts">${hearts}</span></div>
+      <div class="guest-options">${s.guestOptions.map(i=>teaUnlocked(i)?`<button class="guest-option ${i===s.guestChoice?'sel':''}" data-guest-tea="${i}">${TEAS[i].icon} ${TEAS[i].name}</button>`:`<button class="guest-option locked" disabled>🔒 ${TEAS[i].name}<br><small>未解锁</small></button>`).join('')}</div>
+      <button class="guest-serve" id="guestServe" ${s.guestChoice<0?'disabled':''}>${s.guestChoice<0?'先选一种香型':'用盖碗泡 '+TEAS[s.guestChoice].name}</button>`;
+  document.querySelectorAll('[data-guest-tea]').forEach(b=>b.onclick=()=>{s.guestChoice=+b.dataset.guestTea;save();renderGuest();sfx('select');});
+  const serve=$('guestServe');if(serve)serve.onclick=()=>openBrew(true);
+}
+let guideSignature='';
+function renderGuide(){
+  let claimedNow=[];
+  while((s.guide||0)<GUIDE.length&&GUIDE[s.guide].metric()>=GUIDE[s.guide].target){
+    const g=GUIDE[s.guide];earn(g.reward);claimedNow.push(g);s.guide++;
+  }
+  if(claimedNow.length){
+    save();
+    const last=claimedNow[claimedNow.length-1];
+    setTimeout(()=>toast('目标完成：'+last.title+'，奖励 ¥'+fmt(claimedNow.reduce((a,g)=>a+g.reward,0))),80);
+  }
+  const g=GUIDE[s.guide||0];
+  const html=g?`<div class="icon">${g.icon}</div><div><b>开店目标 ${s.guide+1}/${GUIDE.length}：${g.title}</b><small>${g.desc} · ${fmt(Math.min(g.metric(),g.target))}/${fmt(g.target)}</small>
+    <div class="progress"><i style="width:${Math.min(100,g.metric()/g.target*100)}%"></i></div></div><div class="reward"><small>奖励</small><span>¥${fmt(g.reward)}</span></div>`
+    :`<div class="icon">🏆</div><div><b>新手目标全部完成</b><small>接下来自由经营：收集香型、培养熟客、准备开分店。</small></div>`;
+  if(html!==guideSignature){guideSignature=html;$('guideCard').innerHTML=html;}
+}
+function renderScene(){
+  $('awning').className='awning'+(s.decor>=6?' lv4':s.decor>=4?' lv3':s.decor>=2?' lv2':'');
+  $('rank').textContent='★ '+rank();
+  $('bow').style.display=s.decor>=1?'block':'none';
+  $('crown').style.display=s.decor>=5?'block':'none';
+  $('apron').textContent=s.decor>=5?'奶茶女王':s.decor>=2?'人气店长':'店长';
+  $('menu').innerHTML='<b>今日菜单</b><br><span class="now">🍵 '+TEAS[s.tea||0].name+'单丛</span><br>'+DRINKS.slice(0,2).map((d,i)=>`<span class="${i===s.drink?'now':''}">${d.name} ¥${d.price}</span>`).join('<br>');
+  const partners=$('partners');partners.innerHTML='';
+  const faces=['🐰','🐱','🐶','🐼','🦊','🐻','🐸','🦉'];
+  const colors=['#ffe6ec','#e3f2ff','#fff0c9','#e8f7df','#ffe1d6','#eee7ff','#dff7ef','#f3e2c7'];
+  for(let i=0;i<Math.min(8,s.helper);i++){const el=document.createElement('div');el.className='partner';el.textContent=faces[i%faces.length];el.style.background=colors[i%colors.length];partners.appendChild(el);}
+  if(s.helper>8){const el=document.createElement('div');el.className='partner';el.textContent='+'+(s.helper-8);el.style.background='#fff';partners.appendChild(el);}
+  const decorSig=(s.decorItems||[]).join(',');
+  if(renderScene._decorSig!==decorSig){renderScene._decorSig=decorSig;
+    const piece=i=>`<div class="decor-piece d${i}" title="${DECOR_ITEMS[i].name}">${DECOR_ITEMS[i].icon}</div>`;
+    const owned=(s.decorItems||[]).filter(i=>DECOR_ITEMS[i]);
+    $('decorWall').innerHTML=owned.filter(i=>[4,5,8,9].includes(i)).map(piece).join('');
+    $('decorWallFg').innerHTML=owned.filter(i=>![4,5,8,9].includes(i)).map(piece).join('');}
+  const counter=$('counter');counter.innerHTML='';
+  DRINKS.forEach((d,i)=>{
+    if(i>2&&!unlocked(i))return;
+    const el=document.createElement('div');el.className='cup'+(unlocked(i)?'':' locked');
+    el.innerHTML=`<div class="glass" style="--c:${d.color}"></div>${unlocked(i)?d.name:'未解锁'}`;
+    counter.appendChild(el);
+  });
+}
+function claimableTasks(){return TASKS.filter(t=>!s.claimed[t.id]&&t.metric()>=t.target);}
+function updateNavBadges(){
+  const today=new Date().toDateString();
+  const taskCount=claimableTasks().length+((s.dailyDate===today&&s.dailyClaimed)?0:1);
+  const teaCount=((s.guestReadyAt||0)<=Date.now()?1:0)+(dailyPotDoneToday()?0:1);
+  document.querySelectorAll('#nav button').forEach(b=>{
+    const old=b.querySelector('.badge');if(old)old.remove();
+    const n=b.dataset.tab==='tasks'?taskCount:b.dataset.tab==='tea'?teaCount:0;
+    if(n>0){const badge=document.createElement('i');badge.className='badge';badge.textContent=n;b.appendChild(badge);}
+  });
+}
+function renderPanel(){
+  const p=$('panel');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('sel',b.dataset.tab===tab));
+  updateNavBadges();
+  if(tab==='shop'){
+    p.innerHTML=`<h2>选择主推奶茶 <small>累计收入解锁新品</small></h2><div class="drinks">${DRINKS.map((d,i)=>`
+      <button class="drink ${i===s.drink?'sel':''}" data-drink="${i}" ${unlocked(i)?'':'disabled'}>
+        <span class="dot" style="--c:${d.color}"></span>${d.name}
+        <small>${unlocked(i)?`每杯 ¥${d.price}<br>已卖 ${fmt(s.sold[i]||0)} 杯`:`累计 ¥${fmt(d.unlock)}<br>解锁`}</small>
+      </button>`).join('')}</div>
+      <h2 style="margin-top:18px">小店数据</h2><div class="stats">
+        <div class="stat"><b>${fmt(s.orders)}</b><small>完成订单</small></div>
+        <div class="stat"><b>${fmt(s.reputation)} ★</b><small>客人好评</small></div>
+        <div class="stat"><b>¥${fmt(s.total)}</b><small>累计收入</small></div>
+        <div class="stat"><b>${fmt(s.clicks)}</b><small>亲手做奶茶</small></div>
+      </div>
+      <h2 style="margin-top:18px">伙伴技能</h2><div class="stats">
+        <div class="stat"><b>${s.helper>=3?'已解锁':'3 位伙伴'}</b><small>收银员：小费概率 +6%</small></div>
+        <div class="stat"><b>${s.helper>=5?'已解锁':'5 位伙伴'}</b><small>摇茶师：点击收入 +15%</small></div>
+        <div class="stat"><b>${s.helper>=8?'已解锁':'8 位伙伴'}</b><small>外卖员：离线收益提高</small></div>
+        <div class="stat"><b>${s.helper>=12?'已解锁':'12 位伙伴'}</b><small>店长助理：自动收入 +20%</small></div>
+      </div>`;
+    p.querySelectorAll('[data-drink]').forEach(b=>b.onclick=()=>{s.drink=+b.dataset.drink;save();renderAll();toast('主推换成 '+drink().name);sfx('select');});
+  }
+  if(tab==='upgrade'){
+    p.innerHTML=`<h2>升级小店 <small>金币 ${fmt(s.coins)}</small></h2><div class="cards">${Object.entries(UPGRADES).map(([k,u])=>`
+      <div class="card"><span class="lv">${s[k]} 级</span><div class="icon" style="background:${u.bg}">${u.icon}</div>
+      <h3>${u.name}</h3><p>${u.desc()}</p><button class="buy" data-buy="${k}" ${s.coins<cost(k)?'disabled':''}>¥${fmt(cost(k))}</button></div>`).join('')}</div>`;
+    p.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+  }
+  if(tab==='tasks'){
+    const today=new Date().toDateString();
+    const dailyReward=dailyRewardAmount();
+    p.innerHTML=`<h2>任务与奖励 <small>完成后手动领取</small></h2>
+      <div class="task"><div class="icon">📅</div><div class="task-main"><b>每日开店礼</b><small>${s.dailyDate===today&&s.dailyClaimed?'今天已经领过了，明天再来':'每天打开小店都能领一份'}</small>
+      <div class="progress"><i style="width:${s.dailyDate===today&&s.dailyClaimed?100:0}%"></i></div></div>
+      <button class="claim" id="dailyBtn" ${s.dailyDate===today&&s.dailyClaimed?'disabled':''}>¥${fmt(dailyReward)}</button></div>
+      ${TASKS.map(t=>{const done=t.metric()>=t.target,claimed=s.claimed[t.id];return `<div class="task"><div class="icon">${t.icon}</div>
+        <div class="task-main"><b>${t.name}</b><small>${t.desc} · ${fmt(Math.min(t.metric(),t.target))}/${fmt(t.target)}</small>
+        <div class="progress"><i style="width:${Math.min(100,t.metric()/t.target*100)}%"></i></div></div>
+        <button class="claim" data-task="${t.id}" ${done&&!claimed?'':'disabled'}>${claimed?'已领取':'¥'+fmt(t.reward)}</button></div>`;}).join('')}`;
+    const daily=$('dailyBtn');
+    if(daily)daily.onclick=()=>{if(timeRolledBack()||(s.dailyDate&&today<s.dailyDate)){toast('系统时间异常，今天的开店礼先不发');return;}s.dailyDate=today;s.dailyClaimed=true;earn(dailyReward);save();renderAll();toast('每日开店礼到账 ¥'+fmt(dailyReward));sfx('bell');};
+    p.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{
+      const t=TASKS.find(x=>x.id===b.dataset.task);if(!t||s.claimed[t.id]||t.metric()<t.target)return;
+      s.claimed[t.id]=true;earn(t.reward);save();renderAll();toast(`任务完成，奖励 ¥${fmt(t.reward)}`);sfx('bell');buzz(35);
+    });
+  }
+  if(tab==='tea'){
+    p.innerHTML=`<h2>凤凰单丛茶室 <small>当前主泡：${TEAS[s.tea||0].name}</small></h2>
+      <div class="branch" style="margin:0 0 12px"><h3>🍵 W 的口粮茶：蜜兰香</h3><p>盖碗沸水冲泡，快出汤，闻盖香。解锁更多香型后，可以切换主泡茶获得不同加成。</p>
+      <p><b>每日一壶：</b>今日推荐 ${TEAS[dailyPotTea()].icon} ${TEAS[dailyPotTea()].name}，${dailyPotDoneToday()?'已完成，明天换一款':'未完成，泡一壶得额外小费 ¥'+fmt(dailyPotReward())+' + 声望 '+DAILY_POT_REP+' ★'}</p>
+      <button class="buy" id="teaBrewBtn">开始盖碗泡茶</button></div>
+      <div class="cards">${TEAS.map((t,i)=>`<div class="card tea-card"><span class="lv">${i===s.tea?'主泡中':teaUnlocked(i)?'已解锁':'未解锁'}</span>
+        <div class="aroma">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}<br><b>${t.bonus}</b></p>
+        <button class="buy" data-tea="${i}" ${teaUnlocked(i)&&i!==s.tea?'':'disabled'}>${teaUnlocked(i)?'设为主泡':'累计 ¥'+fmt(t.unlock)}</button></div>`).join('')}</div>
+      <h2 style="margin-top:18px">进茶 <small>金币 ${fmt(s.coins)} · 当前用茶：${LEAF_GRADES[leafGradeNow()].name}${(s.leafGrade||0)>0&&leafStockOf(s.leafGrade)<=0?'（库存用完，自动改用口粮茶）':''}</small></h2>
+      <p style="margin:0 0 10px;color:#966945">每次盖碗泡茶消耗 1 份当前茶青，好茶让茶客更满意、小费更高。库存用完自动用免费口粮茶，不会卡住。</p>
+      <div class="cards">${LEAF_GRADES.map((g,i)=>`<div class="card tea-card"><span class="lv">${i===leafGradeNow()?'使用中':i===0?'免费':'库存 '+fmt(leafStockOf(i))+' 份'}</span>
+        <div class="aroma">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}<br><b>${i===0?'小费 ×1 · 满意度 +0':'小费 ×'+g.mult+' · 满意度 +'+g.sat}</b>${i>0?'<br>库存 '+fmt(leafStockOf(i))+' 份 · ¥'+fmt(leafPrice(i))+'/份':''}</p>
+        ${i===0?`<button class="buy" data-leaf-use="0" ${s.leafGrade===0?'disabled':''}>${s.leafGrade===0?'正在用口粮茶':'改用口粮茶'}</button>`
+        :`<button class="buy" data-leaf-use="${i}" ${s.leafGrade===i?'disabled':''}>${s.leafGrade===i?'当前用茶':'设为当前用茶'}</button>
+          <button class="buy" data-leaf-buy="${i}" data-n="1" ${s.coins<leafPrice(i)?'disabled':''}>进 1 份 ¥${fmt(leafPrice(i))}</button>
+          <button class="buy" data-leaf-buy="${i}" data-n="10" ${s.coins<leafPrice(i)*10?'disabled':''}>进 10 份 ¥${fmt(leafPrice(i)*10)}</button>`}</div>`).join('')}</div>
+      <div class="stats" style="margin-top:12px"><div class="stat"><b>${fmt(s.brews||0)} 次</b><small>盖碗泡茶</small></div>
+      <div class="stat"><b>${fmt(s.bestBrew||0)} 分</b><small>泡茶最佳成绩</small></div>
+      <div class="stat"><b>${fmt(s.teaGuests||0)} 位</b><small>接待茶客</small></div>
+      <div class="stat"><b>${fmt((s.affinity||[]).reduce((a,b)=>a+b,0))} 点</b><small>熟客好感</small></div>
+      <div class="stat"><b>${fmt(s.dailyPots||0)} 天</b><small>每日一壶完成</small></div></div>
+      <h2 style="margin-top:18px">茶室熟客 <small>好感越高，故事越多</small></h2>
+      <div class="cards">${REGULARS.map((r,i)=>{const aff=(s.affinity||[])[i]||0;const story=aff>=9?r.stories[2]:aff>=5?r.stories[1]:aff>=2?r.stories[0]:'还没有熟悉起来，多为他泡几次茶吧。';
+        return `<div class="card"><span class="lv">好感 ${aff}</span><div class="aroma" style="font-size:30px">${r.face}</div><h3>${r.name}</h3><p>偏爱：${TEAS[r.tea].name}<br>${story}</p></div>`;}).join('')}</div>`;
+    p.querySelectorAll('[data-tea]').forEach(b=>b.onclick=()=>{s.tea=+b.dataset.tea;save();renderAll();toast('主泡换成 '+TEAS[s.tea].name);sfx('select');});
+    const tb=$('teaBrewBtn');if(tb)tb.onclick=()=>$('brewBtn').click();
+    p.querySelectorAll('[data-leaf-buy]').forEach(b=>b.onclick=()=>buyLeaf(+b.dataset.leafBuy,+b.dataset.n));
+    p.querySelectorAll('[data-leaf-use]').forEach(b=>b.onclick=()=>{s.leafGrade=+b.dataset.leafUse;save();renderAll();toast('当前用茶：'+LEAF_GRADES[s.leafGrade].name+(s.leafGrade>0&&leafStockOf(s.leafGrade)<=0?'（没库存，先进茶）':''));sfx('select');});
+  }
+  if(tab==='collection'){
+    p.innerHTML=`<h2>奶茶图鉴 <small>解锁 ${DRINKS.filter((d,i)=>unlocked(i)).length}/${DRINKS.length}</small></h2><div class="drinks">${DRINKS.map((d,i)=>`
+      <button class="drink ${i===s.drink?'sel':''}" data-drink="${i}" ${unlocked(i)?'':'disabled'}>
+        <span class="dot" style="--c:${d.color}"></span>${unlocked(i)?d.name:'？？？'}
+        <small>${unlocked(i)?`${d.desc}<br>已卖 ${fmt(s.sold[i]||0)} 杯`:`累计 ¥${fmt(d.unlock)} 解锁`}</small>
+      </button>`).join('')}</div>
+      <h2 style="margin-top:18px">装修摆件收藏 <small>已收藏 ${(s.decorItems||[]).length}/${DECOR_ITEMS.length} · 全收入 +${((s.decorItems||[]).length*.5).toFixed(1)}%（集齐封顶 +6%）</small></h2>
+      <p style="margin:0 0 10px;color:#966945">金币有了长期去处：一件比一件贵，按顺序收藏，开分店也保留。加成故意压得很小，主要是把店一点点装成自己的样子。</p>
+      <div class="cards">${DECOR_ITEMS.map((d,i)=>{const owned=(s.decorItems||[]).includes(i),locked=i>0&&!(s.decorItems||[]).includes(i-1);
+        return `<div class="card"><span class="lv">${owned?'已收藏':locked?'先收藏上一件':'可收藏'}</span><div class="aroma" style="width:64px;height:64px;background:#fff0c9;border-radius:18px;display:grid;place-items:center;margin-bottom:7px">${d.icon}</div><h3>${d.name}</h3><p>${d.desc}<br><b>全收入 +0.5%</b></p>
+        <button class="buy" data-decor-item="${i}" ${owned||locked||s.coins<d.price?'disabled':''}>${owned?'已在店里':'¥'+fmt(d.price)}</button></div>`;}).join('')}</div>
+      <div class="stats" style="margin-top:14px">
+        <div class="stat"><b>${rank()}</b><small>当前店面</small></div>
+        <div class="stat"><b>${fmt(s.helper)} 位</b><small>小伙伴</small></div>
+        <div class="stat"><b>${fmt(s.reputation)} ★</b><small>累计好评</small></div>
+        <div class="stat"><b>Lv.${level()}</b><small>小店等级</small></div>
+      </div>
+      <div class="branch"><h3>🏪 开一家分店</h3>
+      <p>本轮累计收入 ¥${fmt(s.runTotal||0)}。达到 ¥5,000,000 后可以开分店：重置金币、升级和菜单，获得 Sunny 星星，每颗星永久 +5% 所有收入。图鉴销量、摆件收藏、好评和任务进度会保留。</p>
+      <p><b>已有 ${s.stars||0} 颗星 · 已开 ${s.branches||0} 家分店 · 本次可得 ${branchStars()} 颗星</b></p>
+      <button class="buy" id="branchBtn" ${branchStars()<1?'disabled':''}>开分店并获得星星</button></div>`;
+    const bb=$('branchBtn');if(bb)bb.onclick=openBranch;
+    p.querySelectorAll('[data-decor-item]').forEach(b=>b.onclick=()=>buyDecorItem(+b.dataset.decorItem));
+    p.querySelectorAll('[data-drink]').forEach(b=>b.onclick=()=>{s.drink=+b.dataset.drink;save();renderAll();toast('主推换成 '+drink().name);});
+  }
+}
+function renderStats(){
+  $('coins').textContent=fmt(s.coins);$('persec').textContent=fmt(perSec());$('level').textContent=level();
+  $('tapSub').textContent=fever()?'🔥 热潮中：所有收入翻倍':`当前主推 ${drink().name} · 每杯约 ¥${fmt(clickValue())}`;
+  $('tap').classList.toggle('fever',fever());
+  $('comboText').textContent=fever()?'热潮中！':'连击 '+combo;
+  $('comboProgress').style.width=(fever()?100:combo/25*100)+'%';
+  $('comboBox').classList.toggle('fever',fever());
+  $('event').textContent=fever()&&rush()?'🔥 热潮 + 探店，收入四倍！':fever()?'🔥 连击热潮：收入翻倍':rush()?'📸 探店热潮：收入翻倍':weather().icon+' '+weather().desc;
+  $('weather').textContent=`${weather().icon} ${weather().name} · ${weatherLeft()}秒`;
+  $('weather').title=weather().desc;
+  const rainLeft=Math.max(0,Math.ceil(((s.rainReadyAt||0)-Date.now())/1000));
+  $('rainBtn').disabled=rainLeft>0;
+  $('rainBtn').textContent=rainLeft>0?`🫧 珍珠雨冷却中 ${rainLeft} 秒`:'🫧 珍珠雨小游戏 · 点我玩';
+  const brewLeft=Math.max(0,Math.ceil(((s.brewReadyAt||0)-Date.now())/1000));
+  $('brewBtn').disabled=brewLeft>0;
+  $('brewBtn').textContent=brewLeft>0?`🍵 泡茶冷却 ${brewLeft} 秒`:'🍵 盖碗泡单丛';
+  $('soundBtn').textContent='音效：'+(s.sound?'开':'关');
+  $('vibrateBtn').textContent='震动：'+(s.vibrate?'开':'关');
+}
+function renderDailyPot(){
+  const card=$('dailyPotCard');if(!card)return;
+  const i=dailyPotTea(),t=TEAS[i],done=dailyPotDoneToday();
+  card.dataset.date=todayStr();
+  card.innerHTML=`<div class="guest-head"><div class="avatar">${t.icon}</div><div><b>每日一壶 · 今日推荐 ${t.name}</b><small>${done?'今天已经泡过了，明天换一款香型再来。':`用盖碗泡一壶${t.name}（自由泡茶或为茶客泡茶都算），额外小费 ¥${fmt(dailyPotReward())} + 声望 ${DAILY_POT_REP} ★，每天一次。`}</small></div><span class="hearts">${done?'✓ 已完成':'未完成'}</span></div>
+    <button class="guest-serve" id="dailyPotBtn" ${done?'disabled':''} style="background:linear-gradient(135deg,#7fae5a,#5d8a3c)">${done?'今日一壶已完成，明天见':'去泡今日一壶 · '+t.name}</button>`;
+  const btn=$('dailyPotBtn');
+  if(btn&&!done)btn.onclick=()=>{
+    if(Date.now()<(s.brewReadyAt||0)){toast('盖碗还在冷却，稍等一下再泡今日一壶');return;}
+    s.tea=i;save();renderAll();openBrew(false);
+  };
+}
+function renderAll(){renderStats();renderGuide();renderOrder();renderGuest();renderDailyPot();renderScene();renderPanel();}
+function floatText(txt,type=''){
+  const el=document.createElement('div');el.className='float '+type;el.textContent=txt;
+  el.style.left=(36+Math.random()*30)+'%';el.style.top=(50+Math.random()*12)+'%';
+  $('scene').appendChild(el);setTimeout(()=>el.remove(),1000);
+}
+function coinBurst(n=3){
+  const scene=$('scene');if(!scene||!scene.animate)return;
+  for(let k=0;k<n;k++){
+    const c=document.createElement('div');c.className='coin-particle';c.textContent='¥';
+    c.style.left=(44+Math.random()*14)+'%';c.style.top=(56+Math.random()*8)+'%';
+    scene.appendChild(c);
+    const dx=-(120+Math.random()*90),dy=-(170+Math.random()*60);
+    c.animate([
+      {transform:'translate(0,0) scale(.7)',opacity:1},
+      {transform:`translate(${dx*.45}px,${dy*.55-26}px) scale(1.05)`,opacity:1,offset:.55},
+      {transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:0}
+    ],{duration:620+Math.random()*180,easing:'cubic-bezier(.3,.7,.4,1)',delay:k*45}).onfinish=()=>c.remove();
+    setTimeout(()=>c.remove(),1100);
+  }
+}
+function completeOrder(){
+  const reward=orderReward();earn(reward);s.orders++;s.reputation+=1+Math.floor(Math.random()*3);
+  floatText('订单完成 +¥'+fmt(reward),'order');toast('客人很满意，订单奖励 ¥'+fmt(reward));sfx('order');buzz(45);
+  newOrder(true);
+}
+$('tap').addEventListener('click',()=>{
+  s.clicks++;s.sold[s.drink]=(s.sold[s.drink]||0)+1;
+  combo++;comboTimer=Date.now();
+  if(combo>=25&&!fever()){feverUntil=Date.now()+8000;combo=0;toast('连击热潮！8 秒收入翻倍');sfx('fanfare');buzz(60);}
+  let gain=clickValue(),label='+¥'+fmt(gain),type='';
+  const critChance=Math.min(.25,.06+s.training*.015+(s.tea===3?.05:0)),tipChance=Math.min(.38,.12+s.decor*.01+(s.helper>=3?.06:0)),r=Math.random();
+  if(r<critChance){gain*=3+Math.min(s.training,10)*.15;label='暴击 +¥'+fmt(gain);type='crit';sfx('crit');buzz(30);}
+  else if(r<critChance+tipChance){const tip=Math.ceil(gain*(.3+s.decor*.04));gain+=tip;label='+¥'+fmt(gain)+' 含小费';sfx('tip');}
+  else sfx('tap');
+  const perfect=s.drink===s.orderDrink&&s.topping===s.orderTopping;
+  if(perfect){gain*=1.35;label='完美搭配 +¥'+fmt(gain);type='order';s.orderPerfect=(s.orderPerfect||0)+1;}
+  earn(gain);floatText(label,type);coinBurst(type==='crit'?6:3);
+  if(s.drink===s.orderDrink){s.orderProgress++;if(s.orderProgress>=s.orderNeed)completeOrder();}
+  const sunny=$('sunny'),wrap=$('sunnyWrap');
+  sunny.classList.remove('squash','crit-flash');void sunny.offsetWidth;
+  sunny.classList.add(type==='crit'?'crit-flash':'squash');
+  setTimeout(()=>sunny.classList.remove('squash','crit-flash'),520);
+  if(wrap){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake');setTimeout(()=>wrap.classList.remove('shake'),380);}
+  if(s.clicks%7===0){
+    const lines=[['好喝！','客人竖起大拇指'],['再来一杯！','珍珠要多一点'],['排队啦！','小店人气上涨'],['店长加油！','W 在旁边记账'],['这杯绝了！','客人拍照发朋友圈']];
+    const l=lines[Math.floor(Math.random()*lines.length)];$('bubbleText').textContent=l[0];$('bubbleSub').textContent=l[1];
+  }
+  save();renderStats();renderGuide();renderOrder();
+  if(tab==='upgrade'||tab==='tasks')renderPanel();
+});
+$('scene').addEventListener('click',e=>{if(e.target.closest('#golden'))return;$('tap').click();});
+function branchStars(){return Math.floor(Math.sqrt((s.runTotal||0)/5000000));}
+function openBranch(){
+  const stars=branchStars();if(stars<1)return;
+  if(!confirm(`开分店会重置本轮金币、升级和菜单，获得 ${stars} 颗 Sunny 星星。确定吗？`))return;
+  const keep={total:s.total,clicks:s.clicks,orders:s.orders,reputation:s.reputation,sold:s.sold,claimed:s.claimed,dailyDate:s.dailyDate,dailyClaimed:s.dailyClaimed,dailyPotDate:s.dailyPotDate,dailyPotDone:s.dailyPotDone,dailyPots:s.dailyPots||0,leafGrade:s.leafGrade||0,leafStock:[...(s.leafStock||[0,0])],leafBought:s.leafBought||0,decorItems:[...(s.decorItems||[])],maxSeenTime:s.maxSeenTime||0,sound:s.sound,vibrate:s.vibrate,bestRain:s.bestRain,rainReadyAt:s.rainReadyAt,bestBrew:s.bestBrew,brews:s.brews,brewReadyAt:s.brewReadyAt,teaGuests:s.teaGuests,guide:s.guide,affinity:[...(s.affinity||DEFAULTS.affinity)]};
+  s={...DEFAULTS,...keep,stars:(s.stars||0)+stars,branches:(s.branches||0)+1,last:Date.now()};
+  combo=0;feverUntil=0;rushUntil=0;newOrder(true);save();renderAll();
+  modal('🏪','新分店开张！',`获得 <b>${stars} 颗 Sunny 星星</b>，现在所有收入永久 +${s.stars*5}%。<br>新店从路边小摊重新开始，但你已经不是新手了。`,'开始营业');
+  sfx('fanfare');buzz(70);
+}
+function buy(k){
+  const c=cost(k);if(s.coins<c)return;s.coins-=c;s[k]++;sfx('buy');buzz(25);
+  toast({pot:'茶壶升级，摇得更快了',helper:'新伙伴到岗，开始自动营业',decor:'小店装修完成，客人变多了',training:'店长培训完成，暴击更强了',seats:'座位增加，订单奖励提高了',marketing:'推广上线，黄金客人更常来了'}[k]);
+  save();renderAll();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderPanel();sfx('ui');window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});});
+$('soundBtn').onclick=()=>{s.sound=!s.sound;save();renderStats();if(s.sound)sfx('bell');};
+$('vibrateBtn').onclick=()=>{s.vibrate=!s.vibrate;save();renderStats();if(s.vibrate)buzz(25);};
+$('privacyBtn').onclick=()=>$('privacyModal').classList.add('show');
+$('privacyClose').onclick=()=>$('privacyModal').classList.remove('show');
+$('resetBtn').onclick=()=>{if(confirm('确定重新开店吗？当前进度会清空。')){localStorage.removeItem('sunny-tea-shop');s={...DEFAULTS,sold:[...DEFAULTS.sold],claimed:{},affinity:[...DEFAULTS.affinity],guestOptions:[...DEFAULTS.guestOptions],leafStock:[0,0],last:Date.now()};newGuest();combo=0;feverUntil=0;rushUntil=0;newOrder(true);save();renderAll();toast('新店开张！');}};
+let rainScore=0,rainTimer=null,rainSpawn=null,rainPlaying=false;
+$('rainBtn').onclick=()=>{if(Date.now()<(s.rainReadyAt||0))return;$('rainBest').textContent=s.bestRain||0;$('rainScore').textContent='0';$('rainTime').textContent='15';$('rainArea').innerHTML='';$('rainModal').classList.add('show');};
+$('rainClose').onclick=()=>{if(!rainPlaying)$('rainModal').classList.remove('show');};
+$('rainStart').onclick=()=>{
+  if(rainPlaying)return;rainPlaying=true;rainScore=0;let left=15;
+  $('rainScore').textContent='0';$('rainTime').textContent=left;$('rainArea').innerHTML='';$('rainStart').disabled=true;$('rainClose').disabled=true;
+  const spawn=()=>{
+    const pearl=document.createElement('button');const gold=Math.random()<.16;
+    pearl.className='pearl'+(gold?' gold':'');pearl.textContent=gold?'★':'';
+    pearl.style.left=(4+Math.random()*84)+'%';pearl.style.animationDuration=(1.7+Math.random()*1.1)+'s';
+    pearl.onclick=()=>{rainScore+=gold?3:1;$('rainScore').textContent=rainScore;sfx(gold?'pearlGold':'pearl');buzz(12);pearl.remove();};
+    pearl.onanimationend=()=>pearl.remove();$('rainArea').appendChild(pearl);
+  };
+  spawn();rainSpawn=setInterval(spawn,430);
+  rainTimer=setInterval(()=>{
+    left--;$('rainTime').textContent=Math.max(0,left);
+    if(left<=0){
+      clearInterval(rainTimer);clearInterval(rainSpawn);rainPlaying=false;
+      $('rainStart').disabled=false;$('rainClose').disabled=false;$('rainArea').innerHTML='';
+      s.bestRain=Math.max(s.bestRain||0,rainScore);s.rainReadyAt=Date.now()+180000;
+      const reward=Math.ceil(rainScore*(18+clickValue()*.75+perSec()*.22));
+      if(reward>0)earn(reward);save();renderAll();
+      $('rainModal').classList.remove('show');
+      modal('🫧','珍珠雨结束',`你接到了 <b>${rainScore} 分</b>，奖励金币 <b>¥${fmt(reward)}</b>。<br>小游戏 3 分钟后可以再玩。`,'收下奖励');
+      sfx('bell');buzz(50);
+    }
+  },1000);
+};
+let brewPlaying=false,brewRound=1,brewScore=0,brewPos=0,brewDir=1,brewZoneCenter=50,brewZoneWidth=24,brewFrame=null,brewLast=0,brewRoundsTotal=3,brewGuest=false,brewTeaIndex=0,brewLeafGrade=0;
+let brewGen=0,brewLeafConsumed=false,bsAnimTarget=null,bsAnimDone=null;
+/* 茶客形象: fur/衣服/名牌/鼻子配色 + 专属特征组; -1=自由泡茶 Sunny */
+const GUEST_LOOKS=[
+ {fur:'#f3e2c8',clothes:'#7a8b6f',plate:'#66785c',plateText:'#ffffff',nose:'#a9743f',ears:false},
+ {fur:'#fdfdfd',clothes:'#a8c8a0',plate:'#8fb487',plateText:'#2e4a28',nose:'#e8839b',ears:true},
+ {fur:'#fff3e6',clothes:'#5b7fa6',plate:'#4a6c8f',plateText:'#ffffff',nose:'#5d402a',ears:false},
+ {fur:'#fdf6ee',clothes:'#d98aa6',plate:'#c4738f',plateText:'#ffffff',nose:'#e85d83',ears:false},
+ {fur:'#e8c39a',clothes:'#b07a3f',plate:'#96652f',plateText:'#ffffff',nose:'#5d402a',ears:false},
+ {fur:'#eef6ff',clothes:'#8fc1e9',plate:'#6fa8d4',plateText:'#ffffff',nose:'#f2a03d',ears:false}
+];
+function applyGuestLook(idx){
+ const look=idx<0?{fur:'#fdf0d0',clothes:'#f6c453',plate:'#e0aa3e',plateText:'#6b4423',nose:'#e8839b',ears:false}:GUEST_LOOKS[idx];
+ $('bs-head').setAttribute('fill',look.fur);
+ $('bs-clothes').setAttribute('fill',look.clothes);
+ $('bs-nameplate').setAttribute('fill',look.plate);
+ $('bs-guestName').setAttribute('fill',look.plateText);
+ $('bs-nose').setAttribute('fill',look.nose);
+ $('bs-nose').style.display=idx===5?'none':'';
+ $('bs-ears').style.display=look.ears?'':'none';
+ [0,2,3,4,5].forEach(i=>{$('bs-look-'+i).style.display=i===idx?'':'none';});
+ $('bs-look-sunny').style.display=idx<0?'':'none';
+ document.querySelectorAll('.bs-pawfur').forEach(el=>el.setAttribute('fill',look.fur));
+}
+let bsT=0,bsPhase='idle',bsHold=false,bsWaterFactor=1,bsWaterMsg='';
+const bsClamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),bsSeg=(t,a,b)=>bsClamp((t-a)/(b-a)),bsEase=v=>v*v*(3-2*v),bsLerp=(a,b,v)=>a+(b-a)*v;
+(function(){let fall='',inB='';
+for(let i=0;i<14;i++){const x=305+((i*31)%82),d=(i%5)*0.16;fall+=`<ellipse class="bsfl" data-d="${d}" data-x="${x}" cx="${x}" cy="640" rx="12" ry="5.5" fill="${i%2?'#5d8a4a':'#7aa95c'}"/>`;}
+for(let i=0;i<10;i++){const x=302+((i*23)%86),y=758+((i*13)%34);inB+=`<ellipse class="bslb" data-x="${x}" data-y="${y}" cx="${x}" cy="${y}" rx="13" ry="5.5" fill="${i%2?'#4e7a3e':'#6f9e52'}"/>`;}
+$('bs-fallLeaves').innerHTML=fall;$('bs-leavesIn').innerHTML=inB;})();
+function bsRender(t){
+ const fade=1-(brewRound-1)*.2;
+ const lidOpen=bsEase(bsSeg(t,.4,1))*(1-bsEase(bsSeg(t,7.0,7.6)));
+ const pour=bsEase(bsSeg(t,8.2,9.0))*(1-bsEase(bsSeg(t,11.0,11.7)));
+ $('bs-lid').setAttribute('transform',`translate(${76*lidOpen} ${100*lidOpen}) rotate(${-8*lidOpen} 345 722)`);
+ document.querySelectorAll('.bsfl').forEach(el=>{const d=+el.dataset.d,x=+el.dataset.x,p=bsEase(bsSeg(t,1.0+d,2.5+d));
+  const y=bsLerp(640,742,p),xx=x+Math.sin(p*9+d*20)*14*(1-p);
+  el.setAttribute('cx',xx);el.setAttribute('cy',y);el.setAttribute('transform',`rotate(${p*260+d*200} ${xx} ${y})`);
+  el.setAttribute('opacity',t<1+d?0:(p>=1?0:1));});
+ const wp=bsEase(bsSeg(t,3.8,4.4))*(1-bsEase(bsSeg(t,6.6,7.2)));
+ const waterLevel=bsEase(bsSeg(t,4.0,7.4));
+ $('bs-kettle').setAttribute('transform',`translate(${112*wp} ${-72*wp}) rotate(${30*wp} 205 690)`);
+ $('bs-waterStream').setAttribute('opacity',wp>.55&&bsHold?.9:0);
+ const nearGold=bsClamp(1-Math.abs(waterLevel-.88)/.22);
+ $('bs-goldRing').setAttribute('opacity',.45+.55*nearGold);
+ $('bs-goldRing').setAttribute('stroke-width',3.5+3*nearGold);
+ $('bs-goldLabel').setAttribute('opacity',wp>.3?1:0);
+ const over=waterLevel>.975&&wp>.4;
+ $('bs-overflow').setAttribute('opacity',over?1:0);
+ if(bsPhase==='water'){ $('brewFeedback').textContent=over?'⚠ 要溢出来了，松手！':(waterLevel>.8&&waterLevel<=.975?'水到金线了，松手刚好':(waterLevel>.68?'快到金线了，准备松手…':'按住注水，水位到金线松手')); }
+ const drain=bsEase(bsSeg(t,8.6,11.0));
+ const level=waterLevel*(1-drain*.92);
+ const steep=bsEase(bsSeg(t,6.8,8.4));
+ $('bs-gaiwanTea').setAttribute('y',838-100*level);
+ $('bs-gaiwanTea').setAttribute('fill',steep>.5?'url(#bs-tea)':'url(#bs-water)');
+ $('bs-gaiwanTea').setAttribute('opacity',level>.02?(steep>.5?fade:1):0);
+ document.querySelectorAll('.bslb').forEach((el,i)=>{const x=+el.dataset.x,y=+el.dataset.y;
+  const sw=wp*Math.sin(t*7+i*1.7)*12,bob=wp*Math.cos(t*9+i)*6;
+  el.setAttribute('cx',x+sw);el.setAttribute('cy',y-30*waterLevel+bob);
+  el.setAttribute('transform',`rotate(${wp*Math.sin(t*5+i)*50} ${x+sw} ${y})`);
+  el.setAttribute('opacity',t>2.4?1:0);});
+ const steamAmt=Math.max(wp,steep*(1-drain));
+ $('bs-steam').setAttribute('opacity',steamAmt*.75);
+ $('bs-steam').setAttribute('transform',`translate(0 ${-12*((t*.7)%1)})`);
+ $('bs-gaiwan').setAttribute('transform',`translate(${44*pour} ${-18*pour}) rotate(${34*pour} 405 745)`);
+ $('bs-teaStream').setAttribute('opacity',pour>.55&&drain<.98?.95:0);
+ $('bs-paw').setAttribute('opacity',pour);
+ $('bs-paw').setAttribute('transform',`translate(${46*pour} ${-22*pour})`);
+ const pitcherLevel=bsEase(bsSeg(t,8.8,11.0))*(1-bsEase(bsSeg(t,11.6,13.0))*.85);
+ $('bs-pitcherTea').setAttribute('y',846-94*pitcherLevel);$('bs-pitcherTea').setAttribute('opacity',pitcherLevel>.02?fade:0);
+ const cp=bsEase(bsSeg(t,11.4,12.0))*(1-bsEase(bsSeg(t,13.0,13.6)));
+ $('bs-pitcher').setAttribute('transform',`translate(${62*cp} ${-52*cp}) rotate(${40*cp} 555 725)`);
+ $('bs-cupStream').setAttribute('opacity',cp>.55?.95:0);
+ const cupLevel=bsEase(bsSeg(t,11.8,13.0));
+ $('bs-cupTea').setAttribute('y',848-62*cupLevel);$('bs-cupTea').setAttribute('opacity',cupLevel>.02?fade:0);
+ const lift=bsEase(bsSeg(t,13.2,14.0));
+ $('bs-cup').setAttribute('transform',`translate(${-245*lift} ${-292*lift})`);
+ $('bs-rabbitPaws').setAttribute('opacity',lift);
+ $('bs-rabbitPaws').setAttribute('transform',`translate(${-245*lift} ${-292*lift})`);
+ $('bs-rabbit').setAttribute('transform',`translate(0 ${-10*lift+Math.sin(t*2)*3})`);
+ $('bs-ears').setAttribute('transform',`rotate(${Math.sin(t*3)*2.5} 360 420)`);
+ $('bs-mouth').setAttribute('d',lift>.4?'M340 510 Q360 534 380 510':'M343 514 Q360 527 377 514');
+ $('bs-hearts').setAttribute('opacity',lift);
+ $('bs-hearts').setAttribute('transform',`translate(0 ${-28*lift})`);
+ $('bs-steamCup').setAttribute('opacity',cupLevel*(1-lift)*.8);
+ return waterLevel;
+}
+function bsAnimateTo(target,speed,done){
+ cancelAnimationFrame(brewFrame);let last=performance.now();const gen=brewGen;
+ bsAnimTarget=target;bsAnimDone=done||null;$('brewSkip').hidden=false;
+ const step=now=>{if(gen!==brewGen||!brewPlaying)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  bsT=Math.min(target,bsT+dt*speed);bsRender(bsT);
+  if(bsT<target)brewFrame=requestAnimationFrame(step);else{bsAnimTarget=null;bsAnimDone=null;$('brewSkip').hidden=true;if(done)done();}};
+ brewFrame=requestAnimationFrame(step);
+}
+$('brewSkip').onclick=()=>{
+ if(!brewPlaying||bsAnimTarget===null)return;
+ cancelAnimationFrame(brewFrame);bsT=bsAnimTarget;bsRender(bsT);
+ const done=bsAnimDone;bsAnimTarget=null;bsAnimDone=null;$('brewSkip').hidden=true;
+ if(done)done();
+};
+function brewSetupRound(){
+ brewPos=0;brewDir=1;brewZoneCenter=38+Math.random()*34;brewZoneWidth=Math.max(13,26-brewRound*2.4);
+ $('brewRound').textContent=brewRound;$('brewScore').textContent=brewScore;
+ $('brewZone').style.left=(brewZoneCenter-brewZoneWidth/2)+'%';$('brewZone').style.width=brewZoneWidth+'%';
+}
+function brewAnimate(ts){
+ if(!brewPlaying||bsPhase!=='steep')return;
+ const dt=Math.min(50,ts-(brewLast||ts));brewLast=ts;
+ brewPos+=brewDir*dt*(.055+brewRound*.012);
+ if(brewPos>=100){brewPos=100;brewDir=-1;}if(brewPos<=0){brewPos=0;brewDir=1;}
+ $('brewNeedle').style.left='calc('+brewPos+'% - 3px)';
+ brewFrame=requestAnimationFrame(brewAnimate);
+}
+function bsStartRound(){
+ brewSetupRound();bsPhase='leaves';bsHold=false;
+ $('brewHold').hidden=true;$('brewPour').hidden=true;$('brewTrack').hidden=false;$('brewLabels').hidden=false;$('brewTrack').style.opacity=.35;$('brewLabels').style.opacity=.5;
+ if(brewRound===1){bsT=0;bsRender(0);$('brewFeedback').textContent='投茶入碗，闻一闻香…';
+  bsAnimateTo(3.4,2.2,bsWaterPhase);
+ }else{bsT=3.4;bsRender(bsT);bsWaterPhase();}
+}
+function bsWaterPhase(){
+ bsPhase='water';$('brewHold').hidden=false;$('brewSkip').hidden=true;
+ $('brewFeedback').textContent='按住注水，水位到金线松手';
+}
+function bsSteepPhase(){
+ bsPhase='steep';$('brewHold').hidden=true;$('brewPour').hidden=false;$('brewSkip').hidden=true;
+ $('brewTrack').hidden=false;$('brewLabels').hidden=false;$('brewTrack').style.opacity=1;$('brewLabels').style.opacity=1;
+ $('brewFeedback').textContent=bsWaterMsg+' 闷一闷，指针进绿区点出汤';
+ brewLast=0;brewFrame=requestAnimationFrame(brewAnimate);
+}
+function openBrew(forGuest=false){
+ if(!forGuest&&Date.now()<(s.brewReadyAt||0))return;
+ if(forGuest&&(s.guestChoice<0||Date.now()<(s.guestReadyAt||0)))return;
+ brewGuest=forGuest;brewTeaIndex=forGuest?s.guestChoice:(s.tea||0);brewRoundsTotal=3;brewRound=1;brewScore=0;bsPhase='idle';bsT=0;
+ $('bs-guestName').textContent=forGuest?REGULARS[s.guest].name:'Sunny';applyGuestLook(forGuest?s.guest:-1);brewGen++;brewLeafConsumed=false;
+ $('brewBest').textContent=s.bestBrew||0;$('brewScore').textContent='0';$('brewRound').textContent='1';$('brewRoundsTotal').textContent=brewRoundsTotal;
+ $('brewTitle').textContent=(forGuest?'为 '+REGULARS[s.guest].name+' 泡 ':'盖碗泡 ')+TEAS[brewTeaIndex].name;
+ $('brewText').textContent=forGuest?'投茶、按住注水到金线、看准时机出汤、分茶给客人。一共三泡，汤色一泡比一泡淡。选对香型、水位和出汤时机，共同决定满意度。':'投茶、按住注水到金线、看准时机出汤、分茶。一共三泡，汤色一泡比一泡淡。';
+ $('brewFeedback').textContent='准备好盖碗和沸水了吗？';
+ $('brewStart').hidden=false;$('brewHold').hidden=true;$('brewPour').hidden=true;$('brewTrack').hidden=true;$('brewLabels').hidden=true;$('brewSkip').hidden=true;$('brewClose').disabled=false;$('brewClose').textContent='关闭';
+ bsRender(0);
+ $('brewModal').classList.add('show');
+}
+$('brewBtn').onclick=()=>openBrew(false);
+function abortBrew(){
+ brewGen++;cancelAnimationFrame(brewFrame);
+ brewPlaying=false;bsPhase='idle';bsHold=false;bsAnimTarget=null;bsAnimDone=null;
+ $('brewHold').classList.remove('on');
+ let refunded=false;
+ if(brewLeafConsumed&&brewLeafGrade>0){if(!Array.isArray(s.leafStock))s.leafStock=[0,0];s.leafStock[brewLeafGrade-1]=(s.leafStock[brewLeafGrade-1]|0)+1;refunded=true;}
+ brewLeafConsumed=false;bsT=0;bsRender(0);save();renderAll();
+ $('brewModal').classList.remove('show');
+ toast(refunded?'已退出泡茶，茶青已退回，不扣奖励':'已退出泡茶，不扣奖励');
+}
+$('brewClose').onclick=()=>{if(brewPlaying)abortBrew();else $('brewModal').classList.remove('show');};
+$('brewStart').onclick=()=>{
+ brewLeafGrade=consumeLeaf();brewLeafConsumed=true;save();
+ brewPlaying=true;brewRound=1;brewScore=0;
+ $('brewStart').hidden=true;$('brewClose').disabled=false;$('brewClose').textContent='退出泡茶';
+ sfx('pourStart');bsStartRound();
+};
+(function(){const hp=$('brewHold');let holdFrame=null,last=0,activePointer=null;
+ const step=now=>{if(!bsHold||!brewPlaying)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  bsT=Math.min(7.6,bsT+dt*1.15);bsRender(bsT);
+  if(bsT>=7.6){endHold(true);return;}
+  holdFrame=requestAnimationFrame(step);};
+ const startHold=e=>{e.preventDefault();if(bsPhase!=='water'||bsHold)return;
+  activePointer=e.pointerId;
+  try{hp.setPointerCapture(e.pointerId);}catch(err){}
+  bsHold=true;hp.classList.add('on');last=performance.now();sfx('pour');holdFrame=requestAnimationFrame(step);};
+ function endHold(force){
+  if(!bsHold)return;bsHold=false;activePointer=null;hp.classList.remove('on');cancelAnimationFrame(holdFrame);
+  if(!brewPlaying||bsPhase!=='water')return;
+  const level=bsEase(bsSeg(bsT,4.0,7.4));bsRender(bsT);
+  if(level<.25&&!force){$('brewFeedback').textContent='水太少了，再按住多注一点';return;}
+  const dist=Math.abs(level-.88);
+  if(level>.975){bsWaterFactor=.5;bsWaterMsg='水溢出来了，这一泡打折。';}
+  else if(dist<=.08){bsWaterFactor=1;bsWaterMsg='水位正好到金线！';}
+  else if(dist<=.16){bsWaterFactor=.85;bsWaterMsg=level<.88?'水稍少了一点。':'水稍多了一点。';}
+  else if(dist<=.3){bsWaterFactor=.65;bsWaterMsg=level<.88?'水太少，香气出不来。':'水太多，茶味淡了。';}
+  else{bsWaterFactor=.45;bsWaterMsg='水位差得有点多。';}
+  bsPhase='toSteep';hp.hidden=true;$('brewFeedback').textContent=bsWaterMsg+' 闷一闷，指针进绿区点出汤';
+  bsAnimateTo(7.6,3,bsSteepPhase);
+ }
+ hp.addEventListener('pointerdown',startHold);
+ /* pointer capture: 手指滑出按钮仍归按钮接收,只有真正松手(pointerup)才结算 */
+ hp.addEventListener('pointerup',e=>{if(activePointer!==null&&e.pointerId!==activePointer)return;endHold(false);});
+ hp.addEventListener('pointercancel',e=>{if(activePointer!==null&&e.pointerId!==activePointer)return;endHold(false);});
+ hp.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+$('brewPour').onclick=()=>{
+ if(!brewPlaying||bsPhase!=='steep')return;
+ bsPhase='serve';cancelAnimationFrame(brewFrame);
+ const dist=Math.abs(brewPos-brewZoneCenter),half=brewZoneWidth/2;
+ let pts,msg;
+ if(dist<=half*.35){pts=30;msg='香气爆发！这泡绝了';}
+ else if(dist<=half){pts=22;msg='出汤刚好，香气正扬';}
+ else if(dist<=half+12){pts=12;msg=brewPos<brewZoneCenter?'稍淡了一点':'稍闷了一点';}
+ else{pts=5;msg=brewPos<brewZoneCenter?'太淡了，香气没出来':'闷久了，有点苦涩';}
+ pts=Math.max(1,Math.round(pts*bsWaterFactor));
+ brewScore+=pts;$('brewScore').textContent=brewScore;
+ $('brewFeedback').textContent=`第 ${brewRound} 泡：${msg}（+${pts} 分）出汤分茶…`;
+ $('brewPour').hidden=true;$('brewTrack').style.opacity=.35;$('brewLabels').style.opacity=.5;
+ sfx(pts>=30?'pourPerfect':pts>=22?'pour':'pourBad');buzz(pts>=22?35:15);
+ bsAnimateTo(15,2.4,()=>{
+  if(brewRound>=brewRoundsTotal){brewFinish();}
+  else{brewRound++;bsStartRound();}
+ });
+};
+function brewFinish(){
+ brewPlaying=false;bsPhase='idle';brewLeafConsumed=false;$('brewSkip').hidden=true;$('brewClose').textContent='关闭';s.brews=(s.brews||0)+1;
+ if(brewGuest){
+  ensureGuest();
+  const r=REGULARS[s.guest],matched=brewTeaIndex===s.guestTea;
+  const pourScore=Math.round(brewScore/(brewRoundsTotal*30)*55);
+  const satisfaction=Math.min(100,(matched?45:12)+pourScore+LEAF_GRADES[brewLeafGrade].sat);
+  const tier=satisfaction>=85?'惊艳':satisfaction>=65?'满意':satisfaction>=45?'还不错':'有点失望';
+  const affGain=satisfaction>=85?3:satisfaction>=65?2:satisfaction>=45?1:0;
+  const before=s.affinity[s.guest]||0;s.affinity[s.guest]=before+affGain;s.teaGuests=(s.teaGuests||0)+1;
+  const reward=Math.ceil((90+clickValue()*3+perSec()*3.2)*(0.45+satisfaction/55)*(matched?1.25:0.8)*LEAF_GRADES[brewLeafGrade].mult);
+  earn(reward);s.reputation+=Math.ceil(satisfaction/18);
+  const pot=claimDailyPot(brewTeaIndex);
+  const story=before<2&&s.affinity[s.guest]>=2?r.stories[0]:before<5&&s.affinity[s.guest]>=5?r.stories[1]:before<9&&s.affinity[s.guest]>=9?r.stories[2]:'';
+  s.guestReadyAt=Date.now()+((s.teaGuests||0)<=3?8000:25000);save();renderAll();
+  $('brewModal').classList.remove('show');
+  modal(r.face,r.name+' 的评价：'+tier,`你泡的是 <b>${TEAS[brewTeaIndex].name}</b>${matched?'，正合他的口味':'，他其实更想喝 '+TEAS[s.guestTea].name}。<br>满意度 <b>${satisfaction} 分</b>${brewLeafGrade>0?'（用了'+LEAF_GRADES[brewLeafGrade].name+'，小费 ×'+LEAF_GRADES[brewLeafGrade].mult+'）':''}，打赏 <b>¥${fmt(reward)}</b>，好感 +${affGain}。${story?'<br><br>'+story:''}<br><br>下一位茶客稍后到店。${pot?'<br><br>🫖 <b>每日一壶完成！</b>额外小费 ¥'+fmt(pot.coins)+'，声望 +'+pot.rep+' ★。明天换一款香型。':''}`,'继续营业');
+  if(pot)setTimeout(()=>toast('每日一壶完成！小费 ¥'+fmt(pot.coins)+'，声望 +'+pot.rep+' ★'),120);
+ }else{
+  s.bestBrew=Math.max(s.bestBrew||0,brewScore);s.brewReadyAt=Date.now()+120000;
+  const reward=Math.ceil(brewScore*(4+clickValue()*.25+perSec()*.09)*LEAF_GRADES[brewLeafGrade].mult);
+  earn(reward);s.reputation+=Math.ceil(brewScore/18);
+  const pot=claimDailyPot(brewTeaIndex);save();renderAll();
+  $('brewModal').classList.remove('show');
+  modal('🍵','一壶 '+TEAS[brewTeaIndex].name+' 泡好了',`泡茶得分 <b>${brewScore} 分</b>${brewLeafGrade>0?'（用了'+LEAF_GRADES[brewLeafGrade].name+'，小费 ×'+LEAF_GRADES[brewLeafGrade].mult+'）':''}，客人打赏 <b>¥${fmt(reward)}</b>。<br>闻一闻盖香，休息 2 分钟再泡下一壶。${pot?'<br><br>🫖 <b>每日一壶完成！</b>额外小费 ¥'+fmt(pot.coins)+'，声望 +'+pot.rep+' ★。明天换一款香型。':''}`,'收下打赏');
+  if(pot)setTimeout(()=>toast('每日一壶完成！小费 ¥'+fmt(pot.coins)+'，声望 +'+pot.rep+' ★'),120);
+ }
+ sfx('order');buzz(55);
+}
+function scheduleGolden(){
+  clearTimeout(goldenTimer);
+  const wait=Math.max(18000,42000-s.marketing*3500)+Math.random()*35000;
+  goldenTimer=setTimeout(()=>{
+    const btn=$('golden');btn.hidden=false;sfx('golden');
+    const hide=setTimeout(()=>{btn.hidden=true;scheduleGolden();},9000);
+    btn.onclick=()=>{
+      clearTimeout(hide);btn.hidden=true;
+      const reward=Math.ceil(Math.max(120,clickValue()*14+perSec()*7.5)*(1+s.marketing*.12));
+      earn(reward);s.reputation+=5;floatText('黄金客人 +¥'+fmt(reward),'order');
+      toast('黄金客人包场，打赏 ¥'+fmt(reward));sfx('goldenClaim');buzz(55);save();renderAll();scheduleGolden();
+    };
+  },wait);
+}
+function randomEvent(){
+  if(Math.random()<.55){rushUntil=Date.now()+15000;toast('网红来探店，15 秒收入翻倍！');}
+  else{const gift=Math.ceil(50+perSec()*4.8+clickValue()*3);earn(gift);toast('熟客包场打赏 ¥'+fmt(gift));}
+  save();renderAll();
+  setTimeout(randomEvent,Math.max(30000,55000-s.marketing*4000)+Math.random()*40000);
+}
+(function offline(){
+  const away=timeRolledBack()?0:Math.min(Math.max(0,(Date.now()-(s.last||Date.now()))/1000),8*3600);
+  const rate=Math.min(.98,.5+s.seats*.05+(s.helper>=8?.15:0)+(s.tea===4?.15:0));
+  const earned=s.helper*11*(1+s.pot*.05)*(1+s.seats*.07)*(1+s.decor*.05)*prestigeMult()*partnerAutoMult()*away*rate;
+  if(away>300&&earned>=10){
+    earn(earned);
+    setTimeout(()=>modal('🌙','小伙伴们辛苦啦',`你不在的这段时间，小店自动赚了 <b>¥${fmt(earned)}</b>。<br>离线收益按 ${Math.round(rate*100)}% 计算，最多累计 8 小时。`,'收下金币'),500);
+  }
+})();
+if(!unlocked(s.drink))s.drink=0;if(!teaUnlocked(s.tea||0))s.tea=0;
+ensureGuest();
+if(!unlocked(s.orderDrink))newOrder(true);
+setInterval(()=>{
+  const g=perSec()/4;if(g>0)earn(g);
+  if(combo>0&&Date.now()-comboTimer>1800)combo=0;
+  renderStats();renderGuide();
+  if($('dailyPotCard')&&$('dailyPotCard').dataset.date!==todayStr())renderDailyPot();
+  if((s.guestReadyAt||0)>0&&Date.now()>=(s.guestReadyAt||0)){s.guestReadyAt=0;newGuest();save();renderGuest();}
+  else if((s.guestReadyAt||0)>Date.now()&&Math.random()<.25)renderGuest();
+  updateNavBadges();
+  if(tab==='upgrade'){document.querySelectorAll('[data-buy]').forEach(b=>b.disabled=s.coins<cost(b.dataset.buy));}
+},250);
+setInterval(()=>{save();if(tab==='tasks')renderPanel();},5000);
+window.addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+setTimeout(randomEvent,52000);scheduleGolden();renderAll();
+if(s.clicks===0&&(s.teaGuests||0)===0)setTimeout(()=>toast('先接待第一位茶客：看线索，选香型，盖碗出汤'),600);
+
+/* ===== PC 网页版：老板键 / 紧凑模式 / 空格 / 存档导入导出 ===== */
+(function pcWeb(){
+  const NORMAL_TITLE='茶水间', BOSS_TITLE='季度报表';
+  document.title=NORMAL_TITLE;
+  let bossOn=false;
+  function setBoss(on){
+    bossOn=on;
+    $('bossOverlay').classList.toggle('show',on);
+    $('bossOverlay').setAttribute('aria-hidden',on?'false':'true');
+    document.title=on?BOSS_TITLE:NORMAL_TITLE;
+    if(on)save();
+  }
+  window.__toggleBoss=()=>setBoss(!bossOn);
+  $('bossBtn').onclick=()=>setBoss(true);
+  const compactBtn=$('compactBtn');
+  function applyCompact(on){
+    document.body.classList.toggle('compact',on);
+    compactBtn.textContent=on?'🔍 恢复大小':'🔎 紧凑模式';
+    try{localStorage.setItem('sunny-tea-shop-pc-compact',on?'1':'0');}catch(e){}
+  }
+  let compact=false;
+  try{compact=localStorage.getItem('sunny-tea-shop-pc-compact')==='1';}catch(e){}
+  applyCompact(compact);
+  compactBtn.onclick=()=>{compact=!compact;applyCompact(compact);toast(compact?'已切换紧凑模式，把窗口缩到角落吧':'已恢复正常大小');};
+  document.addEventListener('keydown',e=>{
+    const tag=(e.target&&e.target.tagName)||'';
+    const typing=tag==='TEXTAREA'||tag==='INPUT'||(e.target&&e.target.isContentEditable);
+    if(e.key==='Escape'){e.preventDefault();setBoss(!bossOn);return;}
+    if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='b'||e.key==='B'){e.preventDefault();setBoss(!bossOn);return;}
+    if(bossOn)return;
+    if(e.code==='Space'){
+      if(document.querySelector('.modal.show'))return;
+      e.preventDefault();
+      $('tap').click();
+    }
+  });
+  const PREFIX='SUNNY-TEA-SAVE-v1:';
+  $('saveBtn').onclick=()=>$('saveModal').classList.add('show');
+  $('saveClose').onclick=()=>$('saveModal').classList.remove('show');
+  $('exportBtn').onclick=()=>{
+    save();
+    const raw=localStorage.getItem('sunny-tea-shop')||'{}';
+    $('saveText').value=PREFIX+btoa(unescape(encodeURIComponent(raw)));
+    $('saveText').select();
+    toast('导出文本已生成，复制保存好');
+  };
+  $('copySaveBtn').onclick=async()=>{
+    const text=$('saveText').value.trim();
+    if(!text){toast('先生成导出文本，或粘贴要导入的文本');return;}
+    try{await navigator.clipboard.writeText(text);toast('已复制到剪贴板');}
+    catch(e){$('saveText').select();document.execCommand('copy');toast('已选中并尝试复制');}
+  };
+  $('importBtn').onclick=()=>{
+    let text=$('saveText').value.trim();
+    if(!text){toast('先把存档文本粘贴进来');return;}
+    try{
+      if(text.startsWith(PREFIX))text=text.slice(PREFIX.length);
+      const obj=JSON.parse(decodeURIComponent(escape(atob(text.replace(/\s+/g,'')))));
+      if(!obj||typeof obj!=='object'||typeof obj.coins!=='number'||typeof obj.total!=='number')throw new Error('bad save');
+      if(!confirm('导入会覆盖这个浏览器里的当前进度，确定吗？'))return;
+      const now=Date.now();
+      obj.last=now;
+      obj.maxSeenTime=Math.max(now,+obj.maxSeenTime||0);
+      localStorage.setItem('sunny-tea-shop',JSON.stringify(obj));
+      Object.assign(s,obj);save();
+      location.reload();
+    }catch(e){toast('存档文本不对，检查一下有没有复制完整');}
+  };
+})();
+</script>
+</body>
+</html>
